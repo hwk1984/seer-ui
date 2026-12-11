@@ -3,6 +3,8 @@
 深色仪表盘风格的零依赖静态 UI 层：暗底、低亮度霓虹光晕、等宽数字读数。
 拆成 **令牌 → 组件 → 动效 → 运行时** 四层，新页面按需引入即可复刻同一套视觉语言。
 
+**在线预览**：[样式手册](https://hwk1984.github.io/seer-ui/seer-kit-demo.html) · [入口页](https://hwk1984.github.io/seer-ui/) · [Release](https://github.com/hwk1984/seer-ui/releases)
+
 ```
 seer-ui/
 ├── seer-tokens.css     设计令牌（颜色 / 字体 / 圆角 / 间距 / 光晕 / 动效曲线）
@@ -14,7 +16,7 @@ seer-ui/
 └── README.md           本文件
 ```
 
-全部为**零依赖静态文件**，直接双击 `seer-kit-demo.html` 即可离线预览。
+全部为**零依赖静态文件**：在线看[样式手册](https://hwk1984.github.io/seer-ui/seer-kit-demo.html)，或下载后双击 `seer-kit-demo.html` 离线预览（全部相对路径，不需要起本地服务器）。
 
 ---
 

@@ -17,6 +17,22 @@
   .swatch .meta b{display:block;color:var(--seer-text);font-weight:650}
   .swatch .meta span{color:var(--seer-muted)}
   .demo-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .seer-replay{font:inherit;font-size:12px;letter-spacing:.06em;padding:8px 16px;border-radius:999px;
+    border:1px solid rgba(87,214,255,.4);background:rgba(87,214,255,.08);color:var(--seer-cyan);cursor:pointer;
+    transition:background var(--seer-dur) ease,box-shadow var(--seer-dur) ease}
+  .seer-replay:hover{background:rgba(87,214,255,.16);box-shadow:0 0 18px rgba(87,214,255,.25)}
+  .snip{margin-top:18px;border:1px solid var(--seer-line);border-radius:12px;background:#070d10;overflow:hidden}
+  .snip>summary{position:relative;cursor:pointer;list-style:none;padding:10px 14px;font-size:12px;
+    letter-spacing:.04em;color:var(--seer-muted);user-select:none}
+  .snip>summary::-webkit-details-marker{display:none}
+  .snip>summary::before{content:'▸';display:inline-block;width:14px;color:var(--seer-green)}
+  .snip[open]>summary::before{content:'▾'}
+  .snip>summary:hover{color:var(--seer-text)}
+  .snip-cp{position:absolute;right:10px;top:6px;font:inherit;font-size:11px;padding:3px 10px;border-radius:999px;
+    border:1px solid var(--seer-line);background:transparent;color:var(--seer-muted);cursor:pointer}
+  .snip-cp:hover{color:var(--seer-green);border-color:rgba(61,255,162,.35)}
+  .snip pre{margin:0;padding:0 14px 14px;max-height:360px;overflow:auto;font-family:var(--seer-mono);
+    font-size:11.5px;line-height:1.65;color:#b9d6cf;tab-size:2}
 </style>
 </head>
 <body class="seer-body">
@@ -33,13 +49,18 @@
     <a href="#cards">卡片</a>
     <a href="#canvas">画布</a>
     <a href="#motion">动效</a>
+    <a href="#lissa">读法</a>
+    <a href="#flow">流程图</a>
+    <a href="#layout">布局</a>
+    <a href="#reveal">入场</a>
+    <a href="#api">API</a>
   </nav>
 </div>
 
 <main class="seer-main">
 
   <div class="seer-hero">
-    <span class="seer-eyebrow"><i></i>SEER UI KIT · v1.0.0</span>
+    <span class="seer-eyebrow"><i></i>SEER UI KIT · v1.1.0</span>
     <h1 class="seer-h1">深色仪表盘风格的<br><em>零依赖</em> CSS 组件库</h1>
     <p class="seer-lead">四个文件：<b>tokens</b> 定色彩与节奏，<b>ui</b> 定结构，<b>motion</b> 定光晕与位移，<b>js</b> 定交互。下面每一块都是可直接复制的真实渲染，不是截图。</p>
     <p class="seer-note">页面单位会自动着色：dBFS / dBTP / LUFS / dB / % / ρ 由 <b>SeerUI.highlight()</b> 包裹，代码块内不处理。</p>
@@ -319,6 +340,166 @@
     <div class="seer-panel seer-mt" data-seer-reveal>
       <p class="seer-note" style="margin:0">这一块带 <b>data-seer-reveal</b>：刷新页面、滚动到这里时会淡入。</p>
     </div>
+  <div class="seer-panel seer-sweeping seer-mt">
+      <div class="seer-ctrl-label">扫光条 · .seer-sweeping（"正在测量"状态）</div>
+      <p class="seer-note" style="margin:0">1.8s 线性循环，一道 12% 透明度的绿光从左扫到右。加在任意容器上即可，不需要额外 DOM。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 读法 -->
+  <section class="seer-section" id="lissa">
+    <div class="seer-sec-head"><span class="seer-sec-num">10</span><h2 class="seer-h2">Lissajous 读法指南</h2></div>
+    <p class="seer-sec-sub">五个相关系数对应五种图形。<b>.seer-lg-item</b> 内含 86×86 画布，轨迹由 <b>SeerUI.lissajousPoints(rho, cx, cy, R)</b> 生成，鼠标悬停会亮起青色描边。</p>
+
+    <div class="seer-panel">
+      <div class="seer-lissa-guide" id="lissaGuide">
+        <div class="seer-lg-item" data-rho="1"><canvas class="seer-canvas"></canvas><b>ρ = +1.0</b><span>一条 45° 细线<br>完全同相</span></div>
+        <div class="seer-lg-item" data-rho="0.5"><canvas class="seer-canvas"></canvas><b>ρ = +0.5</b><span>细长椭圆<br>偏单声道</span></div>
+        <div class="seer-lg-item" data-rho="0"><canvas class="seer-canvas"></canvas><b>ρ = 0</b><span>正圆<br>左右无关</span></div>
+        <div class="seer-lg-item" data-rho="-0.5"><canvas class="seer-canvas"></canvas><b>ρ = −0.5</b><span>椭圆翻到 135°<br>开始抵消</span></div>
+        <div class="seer-lg-item" data-rho="-1"><canvas class="seer-canvas"></canvas><b>ρ = −1.0</b><span>135° 细线<br>完全反相</span></div>
+      </div>
+      <ul class="seer-lissa-rules">
+        <li><b>看细不看胖</b>：图形越细、越贴近 45° 直线，相关越接近 +1，折叠损耗越小。</li>
+        <li><b>鼓成圆</b>代表相关接近 0，左右声道几乎没有关系，声场最宽。</li>
+        <li><b>翻到 135°</b>就是负相关，单声道折叠会掉电平，严重时整段抵消。</li>
+        <li><b>瞬时值会变</b>：图形是每帧重算的，最细处才是这一刻的真实相关。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 流程图 -->
+  <section class="seer-section" id="flow">
+    <div class="seer-sec-head"><span class="seer-sec-num">11</span><h2 class="seer-h2">流程图与图像单元格</h2></div>
+    <p class="seer-sec-sub"><b>.seer-flow-svg</b> 会给绿色描边的矩形与文字自动加投影；<b>.seer-fig-cell</b> 把 176×96 的画布塞进表格单元格，行高不会跳。</p>
+
+    <div class="seer-panel">
+      <svg class="seer-flow-svg" viewBox="0 0 760 120" role="img" aria-label="测量链路：采集 → 计算 → 判读 → 交付">
+        <defs>
+          <marker id="seerArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0 L10 5 L0 10 Z" fill="rgba(124,148,142,.8)"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="rgba(124,148,142,.55)" stroke-width="1.2">
+          <line x1="160" y1="60" x2="194" y2="60" marker-end="url(#seerArrow)"/>
+          <line x1="352" y1="60" x2="386" y2="60" marker-end="url(#seerArrow)"/>
+          <line x1="544" y1="60" x2="578" y2="60" marker-end="url(#seerArrow)"/>
+        </g>
+        <g fill="#0c1519" stroke="rgba(61,255,162,.35)" stroke-width="1.2">
+          <rect x="8" y="30" width="150" height="60" rx="10"/>
+          <rect x="200" y="30" width="150" height="60" rx="10"/>
+          <rect x="392" y="30" width="150" height="60" rx="10"/>
+          <rect x="584" y="30" width="168" height="60" rx="10"/>
+        </g>
+        <g font-size="12" text-anchor="middle" fill="#d9e8e4">
+          <text x="83" y="56">采集</text>
+          <text x="275" y="56">计算</text>
+          <text x="467" y="56">判读</text>
+          <text x="668" y="56">交付</text>
+        </g>
+        <g font-size="10.5" text-anchor="middle" fill="#5f7f77">
+          <text x="83" y="76">dBFS · dBTP</text>
+          <text x="275" y="76">LUFS · ρ · %</text>
+          <text x="467" y="76">四档判定</text>
+          <text x="668" y="76">各平台上限</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="seer-table-wrap seer-mt">
+      <table class="seer-table">
+        <thead><tr><th>相关性图形</th><th>读数</th><th>判读</th></tr></thead>
+        <tbody>
+          <tr><td class="seer-fig-cell"><canvas class="seer-canvas"></canvas></td><td class="seer-mono">ρ = +0.66</td><td><span class="seer-chip seer-chip--g">通过</span></td></tr>
+          <tr><td class="seer-fig-cell"><canvas class="seer-canvas"></canvas></td><td class="seer-mono">ρ = −0.80</td><td><span class="seer-chip seer-chip--r">需处理</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 布局 -->
+  <section class="seer-section" id="layout">
+    <div class="seer-sec-head"><span class="seer-sec-num">12</span><h2 class="seer-h2">两栏变体与工具类</h2></div>
+    <p class="seer-sec-sub">默认 <b>.seer-lab-grid</b> 是 1fr / 320px；<b>--even</b> 两栏等宽，<b>--wide</b> 左栏 1.4 倍。880px 以下三种全部退化成单列，不需要额外媒体查询。</p>
+
+    <div class="seer-lab-grid seer-lab-grid--even">
+      <div class="seer-panel"><div class="seer-ctrl-label">--even · 1fr / 1fr</div><p class="seer-note" style="margin:0">左右对照同一组读数时用这个，两块严格同宽。</p></div>
+      <div class="seer-panel"><div class="seer-ctrl-label">--even · 1fr / 1fr</div><p class="seer-note" style="margin:0">缩小窗口看它们什么时候并成一行。</p></div>
+    </div>
+
+    <div class="seer-lab-grid seer-lab-grid--wide seer-mt">
+      <div class="seer-panel"><div class="seer-ctrl-label">--wide · 1.4fr</div><p class="seer-note" style="margin:0">左栏放主图或长表格。</p></div>
+      <div class="seer-panel"><div class="seer-ctrl-label">--wide · minmax(300px, 1fr)</div><p class="seer-note" style="margin:0">右栏放控件，不会窄到挤成一列。</p></div>
+    </div>
+
+    <div class="seer-panel seer-mt">
+      <div class="seer-ctrl-label">工具类</div>
+      <p class="seer-row-flex seer-mb">
+        <span class="seer-chip seer-chip--c">.seer-row-flex</span>
+        <span class="seer-mono">.seer-mono · −2.13 dBTP</span>
+        <span class="seer-muted">.seer-muted · 次要说明文字</span>
+      </p>
+      <p class="seer-note seer-mt-lg" style="margin-bottom:0">上面这行本身带 <b>.seer-row-flex</b>（横向排列、可换行、间距取 --seer-gap-xs），下面这句带 <b>.seer-mt-lg</b>。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 入场 -->
+  <section class="seer-section" id="reveal">
+    <div class="seer-sec-head"><span class="seer-sec-num">13</span><h2 class="seer-h2">入场：错峰与 fade</h2></div>
+    <p class="seer-sec-sub">默认 <b>seer-rise</b> 上浮 14px 淡入；<b>data-seer-reveal="fade"</b> 只淡入不位移；<b>data-seer-delay="1..6"</b> 每档多 60ms。没有 JS 时不会隐藏内容。</p>
+
+    <div class="seer-verdict-grid" id="revealDemo">
+      <div class="seer-verdict" data-seer-reveal data-seer-delay="1"><h4>delay=1</h4><div class="formula">+60ms</div><p>六个同排元素依次入场。</p></div>
+      <div class="seer-verdict" data-seer-reveal data-seer-delay="2"><h4>delay=2</h4><div class="formula">+120ms</div><p>间隔均匀，不会有排队感。</p></div>
+      <div class="seer-verdict" data-seer-reveal data-seer-delay="3"><h4>delay=3</h4><div class="formula">+180ms</div><p>超过 6 档就没有新延迟了。</p></div>
+      <div class="seer-verdict" data-seer-reveal data-seer-delay="4"><h4>delay=4</h4><div class="formula">+240ms</div><p>再长会显得慢。</p></div>
+      <div class="seer-verdict" data-seer-reveal data-seer-delay="5"><h4>delay=5</h4><div class="formula">+300ms</div><p>适合首屏之后的分组。</p></div>
+      <div class="seer-verdict" data-seer-reveal="fade" data-seer-delay="6"><h4>fade + delay=6</h4><div class="formula">+360ms · 只淡入</div><p>位移会干扰判读时用这个。</p></div>
+    </div>
+
+    <p class="seer-mt"><button class="seer-replay" type="button" id="replayReveal">重播入场</button></p>
+  </section>
+
+  <!-- ============================================================ API -->
+  <section class="seer-section" id="api">
+    <div class="seer-sec-head"><span class="seer-sec-num">14</span><h2 class="seer-h2">API 现场</h2></div>
+    <p class="seer-sec-sub">只在 README 里出现过的七个接口，这里都能点一遍。</p>
+
+    <div class="seer-lab-grid">
+      <div class="seer-panel">
+        <div class="seer-ctrl-label">token() · 把 CSS 令牌读进 JS</div>
+        <div class="seer-readout" style="margin-top:12px">
+          <div class="row"><span>--seer-green</span><b id="tkGreen">—</b></div>
+          <div class="row cy"><span>--seer-dur</span><b id="tkDur">—</b></div>
+          <div class="row warn"><span>--seer-amber</span><b id="tkAmber">—</b></div>
+        </div>
+        <p class="seer-note">SeerUI.token(name, fallback) 读的是 :root 计算值，换主题后立即生效。</p>
+      </div>
+
+      <div class="seer-panel">
+        <div class="seer-ctrl-label">setSeg() · setTableRow() · redrawAll()</div>
+        <div class="seer-seg" id="apiSeg" data-seer="seg">
+          <button data-value="0.25">ρ=0.25</button>
+          <button data-value="0.5" class="is-on">ρ=0.50</button>
+          <button data-value="0.75">ρ=0.75</button>
+        </div>
+        <p class="seer-row-flex seer-mt">
+          <button class="seer-replay" type="button" id="btnSeg">setSeg → 0.75</button>
+          <button class="seer-replay" type="button" id="btnRow">setTableRow('tp')</button>
+          <button class="seer-replay" type="button" id="btnRedraw">redrawAll()</button>
+        </p>
+        <p class="seer-note" id="apiLog">操作结果记在这里。</p>
+      </div>
+    </div>
+
+    <div class="seer-panel seer-mt">
+      <div class="seer-ctrl-label">noGlow() · 同一段图形，开灯 / 关灯</div>
+      <div class="seer-lab-grid seer-lab-grid--even" style="margin-top:12px">
+        <canvas class="seer-canvas" id="glowOn" style="--seer-canvas-h:150px"></canvas>
+        <canvas class="seer-canvas" id="glowOff" style="--seer-canvas-h:150px"></canvas>
+      </div>
+      <p class="seer-note" style="margin:10px 0 0">左边 glow(ctx, color, blur) 开灯，右边 noGlow(ctx) 关灯。画布本身没有区别，只有 shadowBlur。</p>
+    </div>
   </section>
 
   <footer class="seer-footer">SEER UI KIT · 零依赖静态 CSS / JS 组件库 — 测量原理参考 ITU-R BS.1770 / EBU R128</footer>
@@ -476,6 +657,200 @@
     document.getElementById('wvState').textContent = '已静止';
     drawWave();
   }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 小画布：Lissajous ---------- */
+  function drawLissa(cv, rho, glow) {
+    if (!cv) return;
+    var g = SeerUI.fit(cv), ctx = g.ctx, W = g.w, H = g.h;
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+
+    var R = Math.min(W, H) * 0.38, cx = W / 2, cy = H / 2;
+    SeerUI.hLine(ctx, 6, W - 6, cy, 'rgba(22,38,43,.9)');
+    SeerUI.hLine(ctx, 6, W - 6, 6, 'rgba(22,38,43,.45)', [3, 4]);
+    SeerUI.hLine(ctx, 6, W - 6, H - 6, 'rgba(22,38,43,.45)', [3, 4]);
+
+    ctx.save();
+    if (glow) SeerUI.glow(ctx, 'rgba(61,255,162,.7)', 8);
+    else SeerUI.noGlow(ctx);
+    SeerUI.polyline(ctx, SeerUI.lissajousPoints(rho, cx, cy, R, 240), '#3dffa2', 1.6);
+    ctx.restore();
+
+    SeerUI.dot(ctx, cx, cy, 2, 'rgba(124,148,142,.8)', 0);
+  }
+
+  function drawExtras() {
+    Array.prototype.forEach.call(document.querySelectorAll('#lissaGuide .seer-lg-item'), function (item) {
+      drawLissa(item.querySelector('canvas'), parseFloat(item.getAttribute('data-rho')), true);
+    });
+
+    var figs = document.querySelectorAll('#flow .seer-fig-cell canvas');
+    if (figs[0]) drawLissa(figs[0], 0.66, true);
+    if (figs[1]) drawLissa(figs[1], -0.8, true);
+
+    drawLissa(document.getElementById('glowOn'), 0.5, true);
+    drawLissa(document.getElementById('glowOff'), 0.5, false);
+  }
+
+  drawExtras();
+  SeerUI.onRedraw(drawExtras);
+
+  /* ---------- token() ---------- */
+  function fillTokens() {
+    var set = function (id, name) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = SeerUI.token(name, '—');
+    };
+    set('tkGreen', '--seer-green');
+    set('tkDur', '--seer-dur');
+    set('tkAmber', '--seer-amber');
+  }
+  fillTokens();
+
+  /* ---------- API 按钮 ---------- */
+  var log = document.getElementById('apiLog');
+  function say(msg) { if (log) log.textContent = msg; }
+
+  var seg = document.getElementById('apiSeg');
+  if (seg) {
+    seg.addEventListener('seer:seg', function (e) { say('seer:seg → ' + e.detail.value); });
+  }
+  var btnSeg = document.getElementById('btnSeg');
+  if (btnSeg) btnSeg.addEventListener('click', function () {
+    SeerUI.setSeg(seg, '0.75');
+    say('setSeg(seg, "0.75") 已同步选中态，不再派发事件');
+  });
+
+  var btnRow = document.getElementById('btnRow');
+  if (btnRow) btnRow.addEventListener('click', function () {
+    SeerUI.setTableRow(document.getElementById('demoTable'), 'tp');
+    say('setTableRow(#demoTable, "tp") 已选中 TRUE PEAK 那一行');
+  });
+
+  var btnRedraw = document.getElementById('btnRedraw');
+  if (btnRedraw) btnRedraw.addEventListener('click', function () {
+    SeerUI.redrawAll();
+    say('redrawAll() 已重绘全部注册画布');
+  });
+
+  /* ---------- 重播入场 ---------- */
+  var replay = document.getElementById('replayReveal');
+  if (replay) {
+    replay.addEventListener('click', function () {
+      var items = document.querySelectorAll('#revealDemo [data-seer-reveal]');
+      Array.prototype.forEach.call(items, function (el) {
+        el.classList.remove('is-in');
+        el.classList.add('is-pending');
+      });
+      void document.body.offsetWidth;
+      Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
+    });
+  }
+
+  /* ---------- 每节「复制代码」 ---------- */
+  var SKIP = { tokens: 1, canvas: 1, reveal: 1, api: 1 };
+
+  function ser(node, depth) {
+    var pad = new Array(depth + 1).join('  ');
+    if (node.nodeType === 3) {
+      var t = node.nodeValue.trim();
+      return t ? pad + t : '';
+    }
+    if (node.nodeType !== 1) return '';
+
+    var tag = node.tagName.toLowerCase(), at = '';
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      at += ' ' + a.name + '="' + String(a.value).replace(/"/g, '&quot;') + '"';
+    });
+
+    var kids = Array.prototype.filter.call(node.childNodes, function (k) {
+      return k.nodeType === 1 || (k.nodeType === 3 && k.nodeValue.trim());
+    });
+
+    if (!kids.length) return pad + '<' + tag + at + '></' + tag + '>';
+    if (kids.length === 1 && kids[0].nodeType === 3) {
+      return pad + '<' + tag + at + '>' + kids[0].nodeValue.trim() + '</' + tag + '>';
+    }
+
+    var inner = [];
+    Array.prototype.forEach.call(kids, function (k) {
+      var s = ser(k, depth + 1);
+      if (s) inner.push(s);
+    });
+    return pad + '<' + tag + at + '>\n' + inner.join('\n') + '\n' + pad + '</' + tag + '>';
+  }
+
+  function copyText(text, btn) {
+    var flash = function () {
+      var old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = old; }, 1200);
+    };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); flash(); } catch (e) { /* 忽略 */ }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(flash, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function attachSnippets() {
+    Array.prototype.forEach.call(document.querySelectorAll('.seer-section'), function (sec) {
+      if (SKIP[sec.id]) return;
+      var host = sec.querySelector(
+        '.seer-panel, .seer-table-wrap, .seer-lab-grid, .seer-status-grid, .seer-verdict-grid, .seer-flip-grid, .seer-lissa-guide'
+      );
+      if (!host) return;
+
+      var clone = host.cloneNode(true);
+      Array.prototype.forEach.call(clone.querySelectorAll('.is-in, .is-pending'), function (n) {
+        n.classList.remove('is-in');
+        n.classList.remove('is-pending');
+      });
+
+      var code = ser(clone, 0);
+
+      var det = document.createElement('details');
+      det.className = 'snip';
+
+      var sum = document.createElement('summary');
+      sum.textContent = '复制本节示例代码';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'snip-cp';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        copyText(code, btn);
+      });
+      sum.appendChild(btn);
+
+      var pre = document.createElement('pre');
+      pre.textContent = code;
+
+      det.appendChild(sum);
+      det.appendChild(pre);
+      sec.appendChild(det);
+    });
+  }
+
+  try { attachSnippets(); } catch (e) { /* 复制功能失效不影响页面 */ }
 })();
 </script>
 </body>
