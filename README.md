@@ -70,15 +70,17 @@ seer-ui/
 
 | 令牌 | 值 | 用途 |
 |---|---|---|
-| `--seer-green` | `#3dffa2` | 主色：通过、主数据 |
-| `--seer-cyan` | `#57d6ff` | 次色：公式、结构 |
-| `--seer-amber` | `#ffc45e` | 留意 |
-| `--seer-red` | `#ff6b8a` | 需处理 |
-| `--seer-violet` | `#a78bfa` | LUFS |
-| `--seer-pink` | `#f472b6` | % |
-| `--seer-coral` | `#ff8f6b` | ρ |
-| `--seer-blue` | `#8ab4ff` | Hz |
-| `--seer-slate` | `#9fb8b2` | ms |
+| `--seer-green` | `#3dffa2` | 主强调色：通过 / 正常 / 主数据 |
+| `--seer-cyan` | `#57d6ff` | 次强调色：公式 / 结构 / 辅助高亮 |
+| `--seer-amber` | `#ffc45e` | 提示色：留意 / 待确认 |
+| `--seer-red` | `#ff6b8a` | 警示色：异常 / 需处理 |
+| `--seer-violet` | `#a78bfa` | 单位标签色 01 |
+| `--seer-pink` | `#f472b6` | 单位标签色 02 |
+| `--seer-coral` | `#ff8f6b` | 单位标签色 03 |
+| `--seer-blue` | `#8ab4ff` | 单位标签色 04 |
+| `--seer-slate` | `#9fb8b2` | 单位标签色 05 |
+
+> 后五个是**单位标签色**：只用来区分不同的量纲标签，不携带语义。徽章共 8 个色槽（`.seer-unit--dbfs … --ms`），槽位名只是占位，标号与颜色的对应关系固定，换掉标签文字不影响配色。
 
 ### 底色与文字
 
@@ -171,8 +173,8 @@ background: rgba(var(--seer-green-rgb), .07);   /* → rgba(61,255,162,.07) */
 | 6 | 选中行内发光 | `inset` 光 + 左侧 2px 绿边 |
 | 7 | 徽章 / 按钮 / 读数文字光晕 | 同色 `text-shadow` |
 | 8 | 入场上浮 | `@keyframes seer-rise`，`[data-seer-reveal]` + `data-seer-delay="1..6"` |
-| 9 | 扫光条 | `@keyframes seer-sweep`，`.seer-sweeping`（"正在测量"状态） |
-| 10 | 降级 | `@media (prefers-reduced-motion: reduce)`：时长压到 0.001ms，保留最终状态 |
+| 9 | 扫光条 | `@keyframes seer-sweep`，`.seer-sweeping`（加载中 / 处理中） |
+| 10 | 降级 | `@media (prefers-reduced-motion: reduce)`：位移与扫光关闭，过渡时长归零，只呈现终态 |
 
 虚化描边环的用法——颜色靠元素上的 `--uc`（`"r,g,b"` 三元组）：
 

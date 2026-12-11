@@ -63,7 +63,7 @@
     <span class="seer-eyebrow"><i></i>SEER UI KIT · v1.1.0</span>
     <h1 class="seer-h1">深色仪表盘风格的<br><em>零依赖</em> CSS 组件库</h1>
     <p class="seer-lead">四个文件：<b>tokens</b> 定色彩与节奏，<b>ui</b> 定结构，<b>motion</b> 定光晕与位移，<b>js</b> 定交互。下面每一块都是可直接复制的真实渲染，不是截图。</p>
-    <p class="seer-note">页面单位会自动着色：dBFS / dBTP / LUFS / dB / % / ρ 由 <b>SeerUI.highlight()</b> 包裹，代码块内不处理。</p>
+    <p class="seer-note">正文里的计量单位会自动着色：数字后面跟单位（如 12 ms、0.5 dB、3 %）时由 <b>SeerUI.highlight()</b> 包成徽章，代码块内不处理。</p>
   </div>
 
   <!-- ============================================================ 令牌 -->
@@ -72,14 +72,15 @@
     <p class="seer-sec-sub">全部定义在 <b>seer-tokens.css</b> 的 <b>:root</b> 里。换主题只改这一个文件，组件层不需要动。</p>
 
     <div class="swatch-grid">
-      <div class="swatch"><div class="chipc" style="background:var(--seer-green)"></div><div class="meta"><b>--seer-green</b><span>#3dffa2 · 通过 / 主数据</span></div></div>
-      <div class="swatch"><div class="chipc" style="background:var(--seer-cyan)"></div><div class="meta"><b>--seer-cyan</b><span>#57d6ff · 公式 / 结构</span></div></div>
-      <div class="swatch"><div class="chipc" style="background:var(--seer-amber)"></div><div class="meta"><b>--seer-amber</b><span>#ffc45e · 留意</span></div></div>
-      <div class="swatch"><div class="chipc" style="background:var(--seer-red)"></div><div class="meta"><b>--seer-red</b><span>#ff6b8a · 需处理</span></div></div>
-      <div class="swatch"><div class="chipc" style="background:var(--seer-violet)"></div><div class="meta"><b>--seer-violet</b><span>#a78bfa · LUFS</span></div></div>
-      <div class="swatch"><div class="chipc" style="background:var(--seer-pink)"></div><div class="meta"><b>--seer-pink</b><span>#f472b6 · %</span></div></div>
-      <div class="swatch"><div class="chipc" style="background:var(--seer-coral)"></div><div class="meta"><b>--seer-coral</b><span>#ff8f6b · ρ</span></div></div>
-      <div class="swatch"><div class="chipc" style="background:var(--seer-blue)"></div><div class="meta"><b>--seer-blue</b><span>#8ab4ff · Hz</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-green)"></div><div class="meta"><b>--seer-green</b><span>#3dffa2 · 主强调：通过 / 主数据</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-cyan)"></div><div class="meta"><b>--seer-cyan</b><span>#57d6ff · 次强调：公式 / 结构</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-amber)"></div><div class="meta"><b>--seer-amber</b><span>#ffc45e · 提示：留意</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-red)"></div><div class="meta"><b>--seer-red</b><span>#ff6b8a · 警示：需处理</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-violet)"></div><div class="meta"><b>--seer-violet</b><span>#a78bfa · 单位标签色 01</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-pink)"></div><div class="meta"><b>--seer-pink</b><span>#f472b6 · 单位标签色 02</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-coral)"></div><div class="meta"><b>--seer-coral</b><span>#ff8f6b · 单位标签色 03</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-blue)"></div><div class="meta"><b>--seer-blue</b><span>#8ab4ff · 单位标签色 04</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-slate)"></div><div class="meta"><b>--seer-slate</b><span>#9fb8b2 · 单位标签色 05</span></div></div>
       <div class="swatch"><div class="chipc" style="background:var(--seer-bg);box-shadow:inset 0 0 0 1px var(--seer-line)"></div><div class="meta"><b>--seer-bg</b><span>#05080a · 底色</span></div></div>
       <div class="swatch"><div class="chipc" style="background:var(--seer-panel)"></div><div class="meta"><b>--seer-panel</b><span>#0b1417 · 面板</span></div></div>
       <div class="swatch"><div class="chipc" style="background:var(--seer-canvas-bg)"></div><div class="meta"><b>--seer-canvas-bg</b><span>#060b0d · 画布</span></div></div>
@@ -333,7 +334,7 @@
       <div class="seer-verdict">
         <h4>⑥ 降级</h4>
         <div class="formula">prefers-reduced-motion: reduce</div>
-        <p>所有动画时长压到 0.001ms，保留最终状态；呼吸灯与扫光直接关闭。</p>
+        <p>系统开启「减少动态效果」后：位移与扫光关闭，过渡时长归零，只呈现终态。</p>
       </div>
     </div>
 
@@ -341,7 +342,7 @@
       <p class="seer-note" style="margin:0">这一块带 <b>data-seer-reveal</b>：刷新页面、滚动到这里时会淡入。</p>
     </div>
   <div class="seer-panel seer-sweeping seer-mt">
-      <div class="seer-ctrl-label">扫光条 · .seer-sweeping（"正在测量"状态）</div>
+      <div class="seer-ctrl-label">扫光条 · .seer-sweeping（加载中 / 处理中）</div>
       <p class="seer-note" style="margin:0">1.8s 线性循环，一道 12% 透明度的绿光从左扫到右。加在任意容器上即可，不需要额外 DOM。</p>
     </div>
   </section>
@@ -502,7 +503,7 @@
     </div>
   </section>
 
-  <footer class="seer-footer">SEER UI KIT · 零依赖静态 CSS / JS 组件库 — 测量原理参考 ITU-R BS.1770 / EBU R128</footer>
+  <footer class="seer-footer">SEER UI KIT · 零依赖静态 CSS / JS 组件库</footer>
 </main>
 
 <script src="./seer-ui.js"></script>
