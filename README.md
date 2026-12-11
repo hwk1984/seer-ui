@@ -1,6 +1,6 @@
 # SEER UI KIT
 
-从 `seer-status-knowledge.html` 里抽出来的可复用样式与动效层。
+深色仪表盘风格的零依赖静态 UI 层：暗底、低亮度霓虹光晕、等宽数字读数。
 拆成 **令牌 → 组件 → 动效 → 运行时** 四层，新页面按需引入即可复刻同一套视觉语言。
 
 ```
@@ -99,8 +99,8 @@ background: rgba(var(--seer-green-rgb), .07);   /* → rgba(61,255,162,.07) */
 
 ### 旧名兼容
 
-文件末尾保留了源页的短名别名（`--green` `--line` `--mono` `--sans` …），
-所以从旧页面直接搬过来的片段（含内联 `style="color:var(--green)"`）无需改字即可工作。
+文件末尾保留了一组短名别名（`--green` `--line` `--mono` `--sans` …），
+方便沿用旧写法（含内联 `style="color:var(--green)"`）时无需改字即可工作。
 **新代码请用 `--seer-*`。**
 
 ---
@@ -147,30 +147,30 @@ background: rgba(var(--seer-green-rgb), .07);   /* → rgba(61,255,162,.07) */
 | `.is-pending` / `.is-in` | 入场动画前 / 后 |
 | `.is-show` | 提示框显示 |
 
-### 与源页的差异（有意为之）
+> `.seer-unit` 同时接受短别名 `.u`（`.seer-unit, .u { … }`），但修饰类必须写成 `--seer-unit--dbfs`。
 
-1. **去掉页面私有 id**：`#tpCanvas{height:300px}` 这类改成 `.seer-canvas` + `--seer-canvas-h`。
-2. **合并重复声明**：源页 `body` 背景写了两遍（第二遍覆盖第一遍），这里只保留最终生效的那一版。
-3. **修掉语法瑕疵**：源页 `.ctrl-block{margin-bottom:16px}  .ctrl-block h5{...}` 挤在同一行；本层已拆开。
-4. **写死尺寸变量化**：翻卡高度、画布高度、图例卡宽度都可被页面覆盖。
-5. **类名统一加 `seer-` 前缀**：避免与宿主页面冲突。对照表见文末。
+### 设计约定
+
+1. **只用类选择器**：不依赖页面私有 id，同一套样式可在多个页面、多个位置复用。
+2. **写死尺寸变量化**：翻卡高度 `--seer-flip-h`、画布高度 `--seer-canvas-h`、图例卡宽度都可被页面覆盖。
+3. **类名统一 `seer-` 前缀**：避免与宿主页面冲突。
 
 ---
 
 ## 三、动效（seer-motion.css）
 
-| # | 名称 | 实现 | 来源 |
-|---|---|---|---|
-| 1 | 呼吸指示灯 | `@keyframes seer-pulse` 2.6s，6px → 16px+32px 双层光晕 | 源页 |
-| 2 | 悬停抬升 + 虚化描边环 | `translateY(-3px)` + `::before` 粗线大模糊 / `::after` 细线小模糊 | 源页 |
-| 3 | 三层光晕 | `box-shadow` 近 / 中 / 远三档叠加，颜色取 `--uc` | 源页 |
-| 4 | 3D 翻卡 | `rotateY(180deg)`，550ms，`preserve-3d` + `backface-visibility` | 源页 |
-| 5 | 面板 / 卡片光晕过渡 | `box-shadow` 220ms | 源页 |
-| 6 | 选中行内发光 | `inset` 光 + 左侧 2px 绿边 | 源页 |
-| 7 | 徽章 / 按钮 / 读数文字光晕 | 同色 `text-shadow` | 源页 |
-| 8 | 入场上浮 | `@keyframes seer-rise`，`[data-seer-reveal]` + `data-seer-delay="1..6"` | **新增** |
-| 9 | 扫光条 | `@keyframes seer-sweep`，`.seer-sweeping`（"正在测量"状态） | **新增** |
-| 10 | 降级 | `@media (prefers-reduced-motion: reduce)`：时长压到 0.001ms，保留最终状态 | 源页（已加强） |
+| # | 名称 | 实现 |
+|---|---|---|
+| 1 | 呼吸指示灯 | `@keyframes seer-pulse` 2.6s，6px → 16px+32px 双层光晕 |
+| 2 | 悬停抬升 + 虚化描边环 | `translateY(-3px)` + `::before` 粗线大模糊 / `::after` 细线小模糊 |
+| 3 | 三层光晕 | `box-shadow` 近 / 中 / 远三档叠加，颜色取 `--uc` |
+| 4 | 3D 翻卡 | `rotateY(180deg)`，550ms，`preserve-3d` + `backface-visibility` |
+| 5 | 面板 / 卡片光晕过渡 | `box-shadow` 220ms |
+| 6 | 选中行内发光 | `inset` 光 + 左侧 2px 绿边 |
+| 7 | 徽章 / 按钮 / 读数文字光晕 | 同色 `text-shadow` |
+| 8 | 入场上浮 | `@keyframes seer-rise`，`[data-seer-reveal]` + `data-seer-delay="1..6"` |
+| 9 | 扫光条 | `@keyframes seer-sweep`，`.seer-sweeping`（"正在测量"状态） |
+| 10 | 降级 | `@media (prefers-reduced-motion: reduce)`：时长压到 0.001ms，保留最终状态 |
 
 虚化描边环的用法——颜色靠元素上的 `--uc`（`"r,g,b"` 三元组）：
 
@@ -263,34 +263,7 @@ SeerUI.initMock(mockEl, detailEl, [
 
 ---
 
-## 五、迁移对照（旧类名 → 新类名）
-
-| 源页 | 本 kit |
-|---|---|
-| `topbar` / `brand` / `nav` | `seer-topbar` / `seer-brand` / `seer-nav` |
-| `main` / `hero` / `eyebrow` | `seer-main` / `seer-hero` / `seer-eyebrow` |
-| `sec-head` / `sec-num` / `sec-sub` | `seer-sec-head` / `seer-sec-num` / `seer-sec-sub` |
-| `panel` / `table-wrap` | `seer-panel` / `seer-table-wrap` |
-| `chip g/c/a/r` | `seer-chip seer-chip--g/c/a/r` |
-| `lab-grid` / `ctrl-block` / `seg` | `seer-lab-grid` / `seer-ctrl` / `seer-seg` |
-| `readout` / `row good…` | `seer-readout` / `row good…`（不变） |
-| `status-grid` / `mock` / `mrow` / `detail` | `seer-status-grid` / `seer-mock` / `seer-mrow` / `seer-detail` |
-| `verdict-grid` / `verdict` / `formula` | `seer-verdict-grid` / `seer-verdict` / `formula`（不变） |
-| `flip*` | `seer-flip*` |
-| `checklist` | `seer-checklist` |
-| `u u-dbfs` | `seer-unit seer-unit--dbfs` |
-| `unit-table` / `ul-item` / `ul-desc` | `seer-unit-table` / `seer-unit-cell` / `seer-unit-desc` |
-| `lissa-guide` / `lg-item` | `seer-lissa-guide` / `seer-lg-item` |
-| `figcell` | `seer-fig-cell` |
-| `cv-wrap` / `cv-pop` | `seer-pop-wrap` / `seer-pop` |
-| 状态类 `.on` / `.done` / `.flipped` / `.show` | `.is-on` / `.is-done` / `.is-flipped` / `.is-show` |
-
-> 源页的 `.u` 类在 `seer-ui.css` 里保留为别名（`.seer-unit, .u { … }`），
-> 但 `--dbfs` 这类修饰必须换成 `--seer-unit--dbfs`。
-
----
-
-## 六、注意事项
+## 五、注意事项
 
 1. **顺序固定**：tokens → ui → motion。`seer-ui.all.css` 已按此顺序 `@import`，但它会串行请求，生产页面建议直接写三个 `<link>`。
 2. **画布尺寸由 CSS 决定**：`.seer-canvas` 用 `width:100%` + `--seer-canvas-h`；`SeerUI.fit()` 只负责 DPR 换算，不要给 canvas 写 `width/height` 属性。

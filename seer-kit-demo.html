@@ -40,7 +40,7 @@
 
   <div class="seer-hero">
     <span class="seer-eyebrow"><i></i>SEER UI KIT · v1.0.0</span>
-    <h1 class="seer-h1">从 <em>seer-status-knowledge.html</em><br>抽出来的可复用层</h1>
+    <h1 class="seer-h1">深色仪表盘风格的<br><em>零依赖</em> CSS 组件库</h1>
     <p class="seer-lead">四个文件：<b>tokens</b> 定色彩与节奏，<b>ui</b> 定结构，<b>motion</b> 定光晕与位移，<b>js</b> 定交互。下面每一块都是可直接复制的真实渲染，不是截图。</p>
     <p class="seer-note">页面单位会自动着色：dBFS / dBTP / LUFS / dB / % / ρ 由 <b>SeerUI.highlight()</b> 包裹，代码块内不处理。</p>
   </div>
@@ -142,7 +142,7 @@
         </tbody>
       </table>
     </div>
-    <p class="seer-note">点任意一行，下方读数会跟着变——这就是源页「表格 → 滑块 → 画布」三处联动的骨架。</p>
+    <p class="seer-note">点任意一行，下方读数会跟着变——这是「表格 → 滑块 → 画布」三处联动的骨架。</p>
     <div class="seer-readout seer-mt" style="max-width:520px" id="tableReadout">
       <div class="row"><span>当前选中</span><b id="trKey">—</b></div>
       <div class="row good"><span>联动方式</span><b>SeerUI.initTableRows()</b></div>
@@ -250,7 +250,7 @@
   <!-- ============================================================ 画布 -->
   <section class="seer-section" id="canvas">
     <div class="seer-sec-head"><span class="seer-sec-num">08</span><h2 class="seer-h2">画布：DPR 校正 + 霓虹发光</h2></div>
-    <p class="seer-sec-sub">源页所有图表都是 Canvas 手绘。<b>SeerUI.fit()</b> 处理高分屏，<b>SeerUI.glow()</b> 开灯，<b>SeerUI.onRedraw()</b> 接管 resize。把鼠标移到波形上试试悬浮提示。</p>
+    <p class="seer-sec-sub">本节图表全部是 Canvas 手绘。<b>SeerUI.fit()</b> 处理高分屏，<b>SeerUI.glow()</b> 开灯，<b>SeerUI.onRedraw()</b> 接管 resize。把鼠标移到波形上试试悬浮提示。</p>
 
     <div class="seer-lab-grid">
       <div>
@@ -276,7 +276,7 @@
   <!-- ============================================================ 动效 -->
   <section class="seer-section" id="motion">
     <div class="seer-sec-head"><span class="seer-sec-num">09</span><h2 class="seer-h2">动效清单</h2></div>
-    <p class="seer-sec-sub">全部来自源页的「Glow 风格层」，只有入场动画是新增的。悬停下面各块看效果。</p>
+    <p class="seer-sec-sub">六项动效，悬停或点击下面各块看效果。</p>
 
     <div class="seer-verdict-grid">
       <div class="seer-verdict">
@@ -321,7 +321,7 @@
     </div>
   </section>
 
-  <footer class="seer-footer">SEER UI KIT · 抽自 seer-status-knowledge.html — 测量原理参考 ITU-R BS.1770 / EBU R128</footer>
+  <footer class="seer-footer">SEER UI KIT · 零依赖静态 CSS / JS 组件库 — 测量原理参考 ITU-R BS.1770 / EBU R128</footer>
 </main>
 
 <script src="./seer-ui.js"></script>
