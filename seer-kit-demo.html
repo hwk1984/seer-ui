@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SEER UI KIT · 样式与动效手册</title>
+<link rel="stylesheet" href="./seer-tokens.css">
+<link rel="stylesheet" href="./seer-ui.css">
+<link rel="stylesheet" href="./seer-motion.css">
+<style>
+  /* 仅本演示页需要的排版，不属于 kit 本体 */
+  .swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .swatch{border:1px solid var(--seer-line);border-radius:var(--seer-r-lg);overflow:hidden;background:linear-gradient(180deg,#0c1519,#090f12)}
+  .swatch .chipc{height:44px}
+  .swatch .meta{padding:8px 11px;font-family:var(--seer-mono);font-size:11px;line-height:1.5}
+  .swatch .meta b{display:block;color:var(--seer-text);font-weight:650}
+  .swatch .meta span{color:var(--seer-muted)}
+  .demo-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+</style>
+</head>
+<body class="seer-body">
+
+<div class="seer-topbar" data-seer="nav">
+  <div class="seer-brand"><b>SEER UI</b><span>KIT · 手册</span></div>
+  <nav class="seer-nav">
+    <a href="#tokens">令牌</a>
+    <a href="#type">排版</a>
+    <a href="#badge">徽章</a>
+    <a href="#panel">面板</a>
+    <a href="#control">控件</a>
+    <a href="#status">状态面板</a>
+    <a href="#cards">卡片</a>
+    <a href="#canvas">画布</a>
+    <a href="#motion">动效</a>
+  </nav>
+</div>
+
+<main class="seer-main">
+
+  <div class="seer-hero">
+    <span class="seer-eyebrow"><i></i>SEER UI KIT · v1.0.0</span>
+    <h1 class="seer-h1">从 <em>seer-status-knowledge.html</em><br>抽出来的可复用层</h1>
+    <p class="seer-lead">四个文件：<b>tokens</b> 定色彩与节奏，<b>ui</b> 定结构，<b>motion</b> 定光晕与位移，<b>js</b> 定交互。下面每一块都是可直接复制的真实渲染，不是截图。</p>
+    <p class="seer-note">页面单位会自动着色：dBFS / dBTP / LUFS / dB / % / ρ 由 <b>SeerUI.highlight()</b> 包裹，代码块内不处理。</p>
+  </div>
+
+  <!-- ============================================================ 令牌 -->
+  <section class="seer-section" id="tokens">
+    <div class="seer-sec-head"><span class="seer-sec-num">01</span><h2 class="seer-h2">设计令牌</h2></div>
+    <p class="seer-sec-sub">全部定义在 <b>seer-tokens.css</b> 的 <b>:root</b> 里。换主题只改这一个文件，组件层不需要动。</p>
+
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chipc" style="background:var(--seer-green)"></div><div class="meta"><b>--seer-green</b><span>#3dffa2 · 通过 / 主数据</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-cyan)"></div><div class="meta"><b>--seer-cyan</b><span>#57d6ff · 公式 / 结构</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-amber)"></div><div class="meta"><b>--seer-amber</b><span>#ffc45e · 留意</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-red)"></div><div class="meta"><b>--seer-red</b><span>#ff6b8a · 需处理</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-violet)"></div><div class="meta"><b>--seer-violet</b><span>#a78bfa · LUFS</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-pink)"></div><div class="meta"><b>--seer-pink</b><span>#f472b6 · %</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-coral)"></div><div class="meta"><b>--seer-coral</b><span>#ff8f6b · ρ</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-blue)"></div><div class="meta"><b>--seer-blue</b><span>#8ab4ff · Hz</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-bg);box-shadow:inset 0 0 0 1px var(--seer-line)"></div><div class="meta"><b>--seer-bg</b><span>#05080a · 底色</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-panel)"></div><div class="meta"><b>--seer-panel</b><span>#0b1417 · 面板</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-canvas-bg)"></div><div class="meta"><b>--seer-canvas-bg</b><span>#060b0d · 画布</span></div></div>
+      <div class="swatch"><div class="chipc" style="background:var(--seer-line)"></div><div class="meta"><b>--seer-line</b><span>#16262b · 描边</span></div></div>
+    </div>
+
+    <p class="seer-note">动效节奏：<b>--seer-dur-fast</b> 150ms / <b>--seer-dur</b> 220ms / <b>--seer-dur-slow</b> 550ms，缓动统一 <b>--seer-ease</b> = cubic-bezier(.2,.7,.2,1)。位移上限 <b>--seer-lift</b> = −3px。</p>
+  </section>
+
+  <!-- ============================================================ 排版 -->
+  <section class="seer-section" id="type">
+    <div class="seer-sec-head"><span class="seer-sec-num">02</span><h2 class="seer-h2">排版组件</h2></div>
+    <p class="seer-sec-sub">标题、眉标、节标题、导语、注脚——一套页面骨架所需的五种文字块。</p>
+
+    <div class="seer-panel">
+      <span class="seer-eyebrow"><i></i>EXPORT CHECK · 呼吸指示灯</span>
+      <h1 class="seer-h1" style="margin-top:14px">主标题，关键词用 <em>强调色</em></h1>
+      <p class="seer-lead">导语段落，<b>关键结论</b>用加粗提亮，其余保持低对比度灰绿。</p>
+      <div class="seer-sec-head" style="margin-top:22px"><span class="seer-sec-num">03</span><h2 class="seer-h2">节标题</h2></div>
+      <p class="seer-sec-sub">节副标题，说明这一节要解决的问题。</p>
+      <p class="seer-note">注脚用琥珀色提亮需要注意的点，例如 <b>OVERS = 0 不等于交付安全</b>。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 徽章 -->
+  <section class="seer-section" id="badge">
+    <div class="seer-sec-head"><span class="seer-sec-num">03</span><h2 class="seer-h2">徽章与单位色标</h2></div>
+    <p class="seer-sec-sub">左侧是判定徽章（四档语义），右侧是单位色标——<b>一个单位一个颜色</b>，全站一致，读到颜色就知道量纲。</p>
+
+    <div class="seer-panel seer-stack">
+      <div class="demo-row">
+        <span class="seer-chip seer-chip--g">通过</span>
+        <span class="seer-chip seer-chip--c">参考</span>
+        <span class="seer-chip seer-chip--a">留意</span>
+        <span class="seer-chip seer-chip--r">需处理</span>
+      </div>
+      <div class="demo-row">
+        <span class="seer-unit seer-unit--dbfs">dBFS</span>
+        <span class="seer-unit seer-unit--dbtp">dBTP</span>
+        <span class="seer-unit seer-unit--db">dB</span>
+        <span class="seer-unit seer-unit--lufs">LUFS</span>
+        <span class="seer-unit seer-unit--pct">%</span>
+        <span class="seer-unit seer-unit--rho">ρ</span>
+        <span class="seer-unit seer-unit--hz">Hz</span>
+        <span class="seer-unit seer-unit--ms">ms</span>
+      </div>
+      <p class="seer-note" style="margin:0">悬停下面任意一格，看<b>虚化描边环</b>：两圈伪元素分别做「化开的轮廓」和「可辨认的芯」，颜色取自元素上的 <b>--uc</b> 三元组。</p>
+    </div>
+
+    <table class="seer-unit-table" aria-label="单位图例">
+      <tbody>
+        <tr>
+          <td><div class="seer-unit-cell" style="--uc:87,214,255"><span class="seer-unit seer-unit--dbfs">dBFS</span><span class="seer-unit-desc"><span>采样峰值 · 数字满刻度基准</span><span class="en">Sample peak</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:61,255,162"><span class="seer-unit seer-unit--dbtp">dBTP</span><span class="seer-unit-desc"><span>真峰值 · 交付上限</span><span class="en">True peak</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:255,196,94"><span class="seer-unit seer-unit--db">dB</span><span class="seer-unit-desc"><span>通用电平差</span><span class="en">Level difference</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:167,139,250"><span class="seer-unit seer-unit--lufs">LUFS</span><span class="seer-unit-desc"><span>感知响度 · K 加权</span><span class="en">Perceived loudness</span></span></div></td>
+        </tr>
+        <tr>
+          <td><div class="seer-unit-cell" style="--uc:244,114,182"><span class="seer-unit seer-unit--pct">%</span><span class="seer-unit-desc"><span>比例 · DC / 平衡</span><span class="en">Ratio</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:255,143,107"><span class="seer-unit seer-unit--rho">ρ</span><span class="seer-unit-desc"><span>相关系数 · −1 ~ +1</span><span class="en">Correlation</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:138,180,255"><span class="seer-unit seer-unit--hz">Hz</span><span class="seer-unit-desc"><span>采样率</span><span class="en">Sample rate</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:159,184,178"><span class="seer-unit seer-unit--ms">ms</span><span class="seer-unit-desc"><span>时间 · 窗口长度</span><span class="en">Time</span></span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================================================ 面板 -->
+  <section class="seer-section" id="panel">
+    <div class="seer-sec-head"><span class="seer-sec-num">04</span><h2 class="seer-h2">面板与表格</h2></div>
+    <p class="seer-sec-sub">面板悬停有极淡绿晕；表格行悬停内发光，可点行加 <b>data-selectable</b> 后由 JS 打上 <b>.is-on</b>。</p>
+
+    <div class="seer-table-wrap">
+      <table class="seer-table" id="demoTable">
+        <thead><tr><th>读数</th><th>通过</th><th>留意</th><th>处理</th></tr></thead>
+        <tbody>
+          <tr data-key="sp"><td><b>SAMPLE PEAK</b></td><td>&lt; 0 dBFS</td><td>−0.1 ~ 0</td><td>&gt; 0（削波）</td></tr>
+          <tr data-key="tp"><td><b>TRUE PEAK</b></td><td>≤ 目标上限</td><td>距上限 &lt; 0.5 dB</td><td>&gt; −1.0 dBTP</td></tr>
+          <tr data-key="dc"><td><b>DC OFFSET</b></td><td>&lt; 0.1%</td><td>0.1% – 1%</td><td>&gt; 1%</td></tr>
+          <tr data-key="mc"><td><b>MIN CORRELATION</b></td><td>≥ 0</td><td>−0.2 ~ 0</td><td>&lt; −0.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="seer-note">点任意一行，下方读数会跟着变——这就是源页「表格 → 滑块 → 画布」三处联动的骨架。</p>
+    <div class="seer-readout seer-mt" style="max-width:520px" id="tableReadout">
+      <div class="row"><span>当前选中</span><b id="trKey">—</b></div>
+      <div class="row good"><span>联动方式</span><b>SeerUI.initTableRows()</b></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 控件 -->
+  <section class="seer-section" id="control">
+    <div class="seer-sec-head"><span class="seer-sec-num">05</span><h2 class="seer-h2">控件与读数框</h2></div>
+    <p class="seer-sec-sub">分段按钮组、滑杆、读数框。读数框的四种状态色（good / warn / bad / cy）自带同色 text-shadow。</p>
+
+    <div class="seer-lab-grid">
+      <div class="seer-panel">
+        <div class="seer-ctrl">
+          <div class="seer-ctrl-label">分段按钮组 · .seer-seg</div>
+          <div class="seer-seg" id="demoSeg" data-seer="seg">
+            <button data-value="a" class="is-on">健康</button>
+            <button data-value="b">留意</button>
+            <button data-value="c">需处理</button>
+          </div>
+        </div>
+        <div class="seer-ctrl">
+          <div class="seer-ctrl-label">滑杆 · .seer-range</div>
+          <input class="seer-range" type="range" id="demoRange" min="-100" max="100" value="66" step="1">
+        </div>
+        <p class="seer-note" style="margin-top:0">滑杆取值实时写进右侧读数框；按钮组切换会派发 <b>seer:seg</b> 事件。</p>
+      </div>
+
+      <div class="seer-readout" id="demoReadout">
+        <div class="row"><span>滑杆值</span><b id="drVal">+66</b></div>
+        <div class="row"><span>相位角 θ = arccos ρ</span><b id="drTheta">48.7°</b></div>
+        <div class="row good"><span>单声道和 ≈ 10·log₁₀((1+ρ)/2)</span><b id="drSum">−0.8 dB</b></div>
+        <div class="row warn"><span>琥珀 = 留意</span><b>1.5 – 3 dB</b></div>
+        <div class="row bad"><span>红 = 需处理</span><b>&lt; −0.2</b></div>
+        <div class="row cy"><span>青 = 公式 / 参考</span><b>10·log₁₀(x)</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 状态面板 -->
+  <section class="seer-section" id="status">
+    <div class="seer-sec-head"><span class="seer-sec-num">06</span><h2 class="seer-h2">状态面板 + 详情区</h2></div>
+    <p class="seer-sec-sub">左列表右详情的经典布局。<b>SeerUI.initMock(mockEl, detailEl, rows)</b> 一行渲染，键盘可用。</p>
+
+    <div class="seer-status-grid">
+      <div class="seer-mock" id="demoMock">
+        <div class="seer-mock-head"><span>STATUS</span><span class="reset">RESET</span></div>
+      </div>
+      <div class="seer-detail" id="demoDetail">
+        <h4>← 点击左侧任意读数</h4>
+        <p class="hint">每行包含：测什么 · 判读标准。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 卡片 -->
+  <section class="seer-section" id="cards">
+    <div class="seer-sec-head"><span class="seer-sec-num">07</span><h2 class="seer-h2">结论卡 · 翻卡 · 清单</h2></div>
+    <p class="seer-sec-sub">三种「承载判断」的容器：结论卡放结论，翻卡放误区纠正，清单放导出前核对项。</p>
+
+    <div class="seer-verdict-grid">
+      <div class="seer-verdict">
+        <h4>① 峰值链路 <span class="seer-chip seer-chip--g">通过</span></h4>
+        <div class="formula">OVERS 0/0 · TRUE −2.13 dBTP</div>
+        <p>距流媒体上限还有 <b>1.1 dB 余量</b>，无数字削波。</p>
+      </div>
+      <div class="seer-verdict">
+        <h4>② 单声道链路 <span class="seer-chip seer-chip--a">待查</span></h4>
+        <div class="formula">MONO SUM −0.8 dB ⇒ ρ ≈ +0.66</div>
+        <p>折叠几乎不掉电平，<b>负相关是局部瞬间</b>。</p>
+      </div>
+    </div>
+
+    <div class="seer-flip-grid seer-mt">
+      <div class="seer-flip" data-seer="flip">
+        <div class="seer-flip-inner">
+          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 01</div><p>DC 偏移大 = 低频太多</p></div>
+          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>DC 是 0 Hz 分量，20 Hz 正弦不是 DC。清理用 5–20 Hz 高通。</p></div>
+        </div>
+      </div>
+      <div class="seer-flip" data-seer="flip">
+        <div class="seer-flip-inner">
+          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 02</div><p>OVERS = 0 就是交付安全</p></div>
+          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>Overs 只数采样点。层间峰值看 TRUE PEAK，流媒体通常要求 ≤ −1.0 dBTP。</p></div>
+        </div>
+      </div>
+      <div class="seer-flip" data-seer="flip">
+        <div class="seer-flip-inner">
+          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 03</div><p>相关性越接近 +1 越好</p></div>
+          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>+1 意味着几乎单声道，宽度全丢。目标是最低值不为负、平均在 +0.3 ~ +0.8。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seer-panel seer-panel--tight seer-mt">
+      <ul class="seer-checklist" data-seer="check">
+        <li><span class="box">✓</span><span class="txt"><b>Integrated 已重置</b>，只统计当前曲目</span></li>
+        <li><span class="box">✓</span><span class="txt"><b>True Peak ≤ 目标上限</b>（流媒体 −1.0 dBTP）</span></li>
+        <li><span class="box">✓</span><span class="txt"><b>Overs = 0</b>（左右都是）</span></li>
+        <li><span class="box">✓</span><span class="txt"><b>Min Correlation ≥ 0</b>，或负值已定位且仅在高频段</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 画布 -->
+  <section class="seer-section" id="canvas">
+    <div class="seer-sec-head"><span class="seer-sec-num">08</span><h2 class="seer-h2">画布：DPR 校正 + 霓虹发光</h2></div>
+    <p class="seer-sec-sub">源页所有图表都是 Canvas 手绘。<b>SeerUI.fit()</b> 处理高分屏，<b>SeerUI.glow()</b> 开灯，<b>SeerUI.onRedraw()</b> 接管 resize。把鼠标移到波形上试试悬浮提示。</p>
+
+    <div class="seer-lab-grid">
+      <div>
+        <div class="seer-pop-wrap">
+          <canvas class="seer-canvas" id="waveCanvas" style="--seer-canvas-h:300px"></canvas>
+          <div class="seer-pop" id="wavePop" role="tooltip"></div>
+        </div>
+        <div class="seer-legend">
+          <span class="lg"><i></i>重建波形</span>
+          <span class="la"><i></i>采样点</span>
+          <span class="lr"><i></i>峰值参考线</span>
+        </div>
+      </div>
+      <div class="seer-readout">
+        <div class="row"><span>峰值</span><b id="wvPeak">—</b></div>
+        <div class="row cy"><span>窗口</span><b>400 ms</b></div>
+        <div class="row good"><span>状态</span><b id="wvState">运行中</b></div>
+        <p class="seer-note">减少动态效果时波形静止不动，但仍会随窗口 resize 重绘。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 动效 -->
+  <section class="seer-section" id="motion">
+    <div class="seer-sec-head"><span class="seer-sec-num">09</span><h2 class="seer-h2">动效清单</h2></div>
+    <p class="seer-sec-sub">全部来自源页的「Glow 风格层」，只有入场动画是新增的。悬停下面各块看效果。</p>
+
+    <div class="seer-verdict-grid">
+      <div class="seer-verdict">
+        <h4>① 呼吸指示灯</h4>
+        <div class="formula">@keyframes seer-pulse · 2.6s</div>
+        <p><span class="seer-eyebrow"><i></i>LIVE</span></p>
+        <p>0%/100% 6px 光晕 → 50% 16px + 32px 双层光晕。</p>
+      </div>
+      <div class="seer-verdict">
+        <h4>② 悬停抬升 + 虚化环</h4>
+        <div class="formula">translateY(−3px) + ::before/::after</div>
+        <p style="margin-top:12px">
+          <span class="seer-unit-cell seer-lift-ring" style="--uc:87,214,255;display:inline-flex;padding:10px 16px">
+            <span class="seer-unit seer-unit--dbfs">HOVER</span>
+          </span>
+        </p>
+      </div>
+      <div class="seer-verdict">
+        <h4>③ 3D 翻卡</h4>
+        <div class="formula">rotateY(180deg) · 550ms</div>
+        <p>transform-style: preserve-3d + backface-visibility: hidden。</p>
+      </div>
+      <div class="seer-verdict">
+        <h4>④ 面板 / 卡片光晕</h4>
+        <div class="formula">box-shadow 过渡 · 220ms</div>
+        <p>悬停时描边透明度升到 0.22、外加 26px 绿晕。</p>
+      </div>
+      <div class="seer-verdict">
+        <h4>⑤ 入场（新增）</h4>
+        <div class="formula">data-seer-reveal · seer-rise</div>
+        <p>进入视口时上浮 14px 淡入；错峰用 <b>data-seer-delay="1..6"</b>。</p>
+      </div>
+      <div class="seer-verdict">
+        <h4>⑥ 降级</h4>
+        <div class="formula">prefers-reduced-motion: reduce</div>
+        <p>所有动画时长压到 0.001ms，保留最终状态；呼吸灯与扫光直接关闭。</p>
+      </div>
+    </div>
+
+    <div class="seer-panel seer-mt" data-seer-reveal>
+      <p class="seer-note" style="margin:0">这一块带 <b>data-seer-reveal</b>：刷新页面、滚动到这里时会淡入。</p>
+    </div>
+  </section>
+
+  <footer class="seer-footer">SEER UI KIT · 抽自 seer-status-knowledge.html — 测量原理参考 ITU-R BS.1770 / EBU R128</footer>
+</main>
+
+<script src="./seer-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 表格行联动 ---------- */
+  SeerUI.initTableRows('#demoTable', function (row) {
+    document.getElementById('trKey').textContent = row.getAttribute('data-key').toUpperCase();
+    SeerUI.highlight(document.getElementById('tableReadout'));
+  });
+
+  /* ---------- 滑杆 → 读数 ---------- */
+  var drVal = document.getElementById('drVal');
+  var drTheta = document.getElementById('drTheta');
+  var drSum = document.getElementById('drSum');
+
+  SeerUI.bindRange(document.getElementById('demoRange'), function (rho) {
+    var r = rho / 100;
+    var theta = Math.acos(Math.max(-1, Math.min(1, r))) * 180 / Math.PI;
+    var sum = 10 * Math.log10((1 + r) / 2);
+    drVal.textContent = SeerUI.fmtSigned(r, 2);
+    drTheta.textContent = theta.toFixed(1) + '°';
+    drSum.textContent = SeerUI.fmtSigned(sum, 1) + ' dB';
+
+    var row = drSum.parentElement;
+    row.classList.remove('bad', 'good', 'warn');
+    if (r < 0) row.classList.add('bad');
+    else if (r >= 0.3) row.classList.add('good');
+    else row.classList.add('warn');
+  });
+
+  /* ---------- 分段按钮 → 事件 ---------- */
+  document.getElementById('demoSeg').addEventListener('seer:seg', function (e) {
+    document.getElementById('wvState').textContent = '模式 ' + e.detail.value.toUpperCase();
+  });
+
+  /* ---------- 状态面板 ---------- */
+  SeerUI.initMock(
+    document.getElementById('demoMock'),
+    document.getElementById('demoDetail'),
+    [
+      { key: 'SAMPLE PEAK', value: '−2.43 dBFS', tone: '',
+        title: '采样峰值',
+        meaning: '自重置以来最高的采样点，单位 dBFS。',
+        judge: '&gt; 0 dBFS 即数字削波。本例距满刻度还有 2.43 dB，峰值链路干净。' },
+      { key: 'TRUE PEAK', value: '−2.13 dBTP', tone: '',
+        title: '真峰值',
+        meaning: '4× 过采样估计的连续重建波形峰值。',
+        judge: '流媒体上限通常 −1.0 dBTP，本例还有 1.1 dB 余量。' },
+      { key: 'MIN CORRELATION', value: '−0.80', tone: 'is-red',
+        title: '最低相关值',
+        meaning: '自重置以来最差的瞬时相关值，相位夹角 ≈ 143°。',
+        judge: '本屏唯一红旗；但 MONO SUM 仅 −0.8 dB ⇒ 负相关是短暂局部事件。' },
+      { key: 'SINCE RESET', value: '00:15:31', tone: 'is-amber',
+        title: '距上次重置',
+        meaning: '所有极值只覆盖这 15 分 31 秒。',
+        judge: '导出前：重置 → 完整播放 → 复核。' }
+    ],
+    { defaultIndex: 2 }
+  );
+
+  /* ---------- 画布：DPR + 发光 + 悬浮提示 ---------- */
+  var cv = document.getElementById('waveCanvas');
+  var pop = document.getElementById('wavePop');
+  var wvPeak = document.getElementById('wvPeak');
+  var geom = null;
+  var phase = 0;
+  var NSAMP = 24;
+  var FREQ = 0.21;
+
+  function drawWave() {
+    var g = SeerUI.fit(cv);
+    var ctx = g.ctx, W = g.w, H = g.h;
+    var padL = 34, padR = 14, padT = 18, padB = 26;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+
+    var samples = [];
+    for (var i = 0; i < NSAMP; i++) samples.push(Math.sin(2 * Math.PI * FREQ * i + phase));
+
+    var OS = 16, pts = [], maxAbs = 0, maxU = 0;
+    var span = NSAMP - 1;
+    for (var j = 0; j <= span * OS; j++) {
+      var u = j / OS, v = 0;
+      for (var k = 0; k < NSAMP; k++) {
+        var x0 = u - k;
+        v += samples[k] * (x0 === 0 ? 1 : Math.sin(Math.PI * x0) / (Math.PI * x0));
+      }
+      pts.push({ u: u, v: v });
+      if (Math.abs(v) > maxAbs) { maxAbs = Math.abs(v); maxU = u; }
+    }
+
+    var yMax = Math.max(maxAbs, 1) * 1.18;
+    function X(u) { return padL + (u / span) * plotW; }
+    function Y(v) { return padT + plotH / 2 - (v / yMax) * (plotH / 2); }
+
+    ctx.clearRect(0, 0, W, H);
+
+    /* 网格 */
+    SeerUI.hLine(ctx, padL, W - padR, Y(0), 'rgba(22,38,43,.8)');
+    ctx.fillStyle = '#5f7f77';
+    ctx.font = '10px ui-monospace,Menlo,monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('+1', padL - 6, Y(1) + 3);
+    ctx.fillText('0', padL - 6, Y(0) + 3);
+    ctx.fillText('−1', padL - 6, Y(-1) + 3);
+
+    /* 重建波形 */
+    ctx.save();
+    SeerUI.glow(ctx, 'rgba(61,255,162,.75)', 10);
+    SeerUI.polyline(ctx, pts.map(function (p) { return { x: X(p.u), y: Y(p.v) }; }), '#3dffa2', 2);
+    ctx.restore();
+
+    /* 峰值参考线 */
+    SeerUI.hLine(ctx, padL, W - padR, Y(maxAbs), '#ff6b8a', [5, 4], 1.4);
+    SeerUI.dot(ctx, X(maxU), Y(maxAbs), 3.6, '#ff6b8a', 8);
+
+    /* 采样点 */
+    samples.forEach(function (s, n) { SeerUI.dot(ctx, X(n), Y(s), 3.4, '#ffc45e', 7); });
+
+    geom = { X: X, Y: Y, span: span, maxAbs: maxAbs, maxU: maxU, pts: pts, phase: phase };
+    wvPeak.textContent = SeerUI.fmtDb(20 * Math.log10(maxAbs)) + ' dB';
+  }
+
+  SeerUI.onRedraw(drawWave);
+
+  /* 悬浮提示：鼠标靠近波形 → 显示该处瞬时电平 */
+  SeerUI.hoverBand(cv, pop, function (x, y) {
+    if (!geom) return null;
+    var best = null, bestD = 1e9;
+    geom.pts.forEach(function (p) {
+      var px = geom.X(p.u), py = geom.Y(p.v);
+      var d = Math.abs(px - x) + Math.abs(py - y);
+      if (d < bestD) { bestD = d; best = p; }
+    });
+    if (!best) return null;
+    return {
+      y: geom.Y(best.v),
+      text: 't = ' + best.u.toFixed(2) + ' · ' + SeerUI.fmtDb(20 * Math.log10(Math.abs(best.v) || 1e-6)) + ' dB'
+    };
+  }, { tolerance: 18 });
+
+  /* 动画：减少动态效果时静止 */
+  if (!SeerUI.reducedMotion) {
+    (function loop() {
+      phase += 0.006;
+      drawWave();
+      requestAnimationFrame(loop);
+    })();
+  } else {
+    document.getElementById('wvState').textContent = '已静止';
+    drawWave();
+  }
+})();
+</script>
+</body>
+</html>
