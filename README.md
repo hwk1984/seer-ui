@@ -1,5 +1,7 @@
 # SEER UI KIT
 
+[English](README.en.md) · **中文**
+
 深色仪表盘风格的零依赖静态 UI 层：暗底、低亮度霓虹光晕、等宽数字读数。
 拆成 **令牌 → 组件 → 动效 → 运行时** 四层，新页面按需引入即可复刻同一套视觉语言。
 
@@ -13,6 +15,7 @@ seer-ui/
 ├── seer-ui.js          交互运行时（canvas DPR、单位高亮、翻卡、清单、联动、提示框）
 ├── seer-ui.all.css     一行引入（@import 上面三个 CSS）
 ├── seer-kit-demo.html  样式手册 / 自检页 —— 打开它就能看到每个组件与动效
+├── README.en.md        English version
 └── README.md           本文件
 ```
 
@@ -253,7 +256,7 @@ SeerUI.initMock(mockEl, detailEl, [
 
 `tone` 取 `''` / `'is-red'` / `'is-amber'`。
 
-### data-* 自动初始化
+### data-\* 自动初始化
 
 | 属性 | 等价调用 |
 |---|---|
