@@ -1,0 +1,138 @@
+/* ============================================================================
+   SEER UI KIT · 01 设计令牌 (Design Tokens)
+   ----------------------------------------------------------------------------
+   来源：seer-status-knowledge.html（内联 :root 与组件取值）
+   用途：颜色、字体、圆角、间距、光晕、动效曲线全部集中在此。
+         换主题只改这个文件，其余三层不需要动。
+
+   命名：所有令牌以 --seer- 开头；带 -rgb 的是分量三元组，
+         用于 rgba(var(--seer-green-rgb), .35) 这种「同色不同透明度」的写法。
+   ========================================================================== */
+
+:root {
+  /* ---------- 底色与面板 ---------- */
+  --seer-bg: #05080a;
+  --seer-panel: #0b1417;
+  --seer-panel-2: #091013;
+  --seer-canvas-bg: #060b0d;
+  --seer-mock-bg: rgba(4, 7, 8, .5);
+  --seer-line: #16262b;
+  --seer-line-soft: rgba(22, 38, 43, .65);
+  --seer-line-mid: rgba(22, 38, 43, .55);
+  --seer-line-strong: #1c3438;
+  --seer-track: #173033;
+
+  /* ---------- 语义色 ---------- */
+  --seer-green: #3dffa2;   /* 主色：通过 / 主数据 */
+  --seer-green-dim: #1c7a52;
+  --seer-cyan: #57d6ff;    /* 次色：公式 / 结构 */
+  --seer-amber: #ffc45e;   /* 留意 / 警示 */
+  --seer-red: #ff6b8a;     /* 错误 / 需要处理 */
+  --seer-violet: #a78bfa;  /* LUFS */
+  --seer-pink: #f472b6;    /* % */
+  --seer-coral: #ff8f6b;   /* ρ */
+  --seer-blue: #8ab4ff;    /* Hz */
+  --seer-slate: #9fb8b2;   /* ms */
+
+  /* ---------- RGB 分量（rgba() 动态透明度用） ---------- */
+  --seer-green-rgb: 61, 255, 162;
+  --seer-cyan-rgb: 87, 214, 255;
+  --seer-amber-rgb: 255, 196, 94;
+  --seer-red-rgb: 255, 107, 138;
+  --seer-violet-rgb: 167, 139, 250;
+  --seer-pink-rgb: 244, 114, 182;
+  --seer-coral-rgb: 255, 143, 107;
+  --seer-blue-rgb: 138, 180, 255;
+  --seer-slate-rgb: 159, 184, 178;
+  --seer-bg-rgb: 5, 8, 10;
+
+  /* ---------- 文字 ---------- */
+  --seer-text: #d9e8e4;
+  --seer-muted: #7c948e;
+  --seer-faint: #5f7f77;
+  --seer-heading-2: #a8c2bb;
+
+  /* ---------- 字体 ---------- */
+  --seer-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --seer-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --seer-fs: 15px;
+  --seer-lh: 1.65;
+  --seer-fs-h1: clamp(28px, 4.4vw, 46px);
+  --seer-fs-h2: 22px;
+  --seer-fs-lead: 16px;
+  --seer-fs-sub: 13.5px;
+  --seer-fs-small: 12.5px;
+  --seer-fs-micro: 11px;
+  --seer-fs-nano: 10.5px;
+
+  /* ---------- 圆角 ---------- */
+  --seer-r-xs: 5px;
+  --seer-r-sm: 6px;
+  --seer-r-md: 9px;
+  --seer-r-lg: 12px;
+  --seer-r-xl: 14px;
+  --seer-r-2xl: 16px;
+  --seer-r-pill: 999px;
+
+  /* ---------- 间距 ---------- */
+  --seer-gap-xs: 6px;
+  --seer-gap-sm: 10px;
+  --seer-gap: 16px;
+  --seer-gap-lg: 22px;
+  --seer-pad-panel: 18px;
+  --seer-pad-x: 26px;
+
+  /* ---------- 布局 ---------- */
+  --seer-maxw: 1180px;
+  --seer-topbar-h: 44px;
+  --seer-section-pad: 48px;
+
+  /* ---------- 阴影与光晕（全部低透明度，克制不喧宾夺主） ---------- */
+  --seer-shadow-panel: 0 8px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(var(--seer-green-rgb), .05);
+  --seer-shadow-inset: inset 0 0 22px rgba(0, 0, 0, .45);
+  --seer-shadow-canvas: 0 0 24px rgba(var(--seer-green-rgb), .06), inset 0 0 34px rgba(0, 0, 0, .5);
+  --seer-glow-green: 0 0 26px rgba(var(--seer-green-rgb), .09);
+  --seer-glow-cyan: 0 0 18px rgba(var(--seer-cyan-rgb), .12);
+  --seer-text-glow-green: 0 0 10px rgba(var(--seer-green-rgb), .45);
+  --seer-text-glow-amber: 0 0 10px rgba(var(--seer-amber-rgb), .42);
+  --seer-text-glow-red: 0 0 10px rgba(var(--seer-red-rgb), .48);
+  --seer-text-glow-cyan: 0 0 10px rgba(var(--seer-cyan-rgb), .42);
+
+  /* ---------- 动效 ---------- */
+  --seer-dur-fast: 150ms;
+  --seer-dur: 220ms;
+  --seer-dur-slow: 550ms;
+  --seer-ease: cubic-bezier(.2, .7, .2, 1);
+  --seer-lift: -3px;
+  --seer-pulse-dur: 2.6s;
+
+  /* ---------- 页面背景（三束极淡辉光） ---------- */
+  --seer-bg-image:
+    radial-gradient(900px 600px at 12% -10%, rgba(var(--seer-green-rgb), .10), transparent 60%),
+    radial-gradient(800px 520px at 92% 6%, rgba(var(--seer-cyan-rgb), .08), transparent 62%),
+    radial-gradient(700px 500px at 50% 110%, rgba(var(--seer-green-rgb), .05), transparent 60%);
+}
+
+/* ============================================================================
+   旧名兼容别名
+   ----------------------------------------------------------------------------
+   源页用的是短名（--green / --line / --mono …）。这里做一层只读别名，
+   让直接搬过来的旧片段（含内联 style="color:var(--green)"）无需改字就能用。
+   新代码请一律使用 --seer-*。
+   ========================================================================== */
+:root {
+  --bg: var(--seer-bg);
+  --panel: var(--seer-panel);
+  --panel-2: var(--seer-panel-2);
+  --line: var(--seer-line);
+  --line-soft: var(--seer-line-soft);
+  --green: var(--seer-green);
+  --green-dim: var(--seer-green-dim);
+  --cyan: var(--seer-cyan);
+  --amber: var(--seer-amber);
+  --red: var(--seer-red);
+  --text: var(--seer-text);
+  --muted: var(--seer-muted);
+  --mono: var(--seer-mono);
+  --sans: var(--seer-sans);
+}
