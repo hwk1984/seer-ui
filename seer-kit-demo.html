@@ -49,7 +49,7 @@
     <a href="#cards">卡片</a>
     <a href="#canvas">画布</a>
     <a href="#motion">动效</a>
-    <a href="#lissa">读法</a>
+    <a href="#lissa">轨迹</a>
     <a href="#flow">流程图</a>
     <a href="#layout">布局</a>
     <a href="#reveal">入场</a>
@@ -63,7 +63,7 @@
     <span class="seer-eyebrow"><i></i>SEER UI KIT · v1.1.0</span>
     <h1 class="seer-h1">深色仪表盘风格的<br><em>零依赖</em> CSS 组件库</h1>
     <p class="seer-lead">四个文件：<b>tokens</b> 定色彩与节奏，<b>ui</b> 定结构，<b>motion</b> 定光晕与位移，<b>js</b> 定交互。下面每一块都是可直接复制的真实渲染，不是截图。</p>
-    <p class="seer-note">正文里的计量单位会自动着色：数字后面跟单位（如 12 ms、0.5 dB、3 %）时由 <b>SeerUI.highlight()</b> 包成徽章，代码块内不处理。</p>
+    <p class="seer-note">正文里的计量单位会自动着色：数字后面跟单位（如 12 ms、0.5 %、3 px）时由 <b>SeerUI.highlight()</b> 包成徽章，代码块内不处理。</p>
   </div>
 
   <!-- ============================================================ 令牌 -->
@@ -101,14 +101,14 @@
       <p class="seer-lead">导语段落，<b>关键结论</b>用加粗提亮，其余保持低对比度灰绿。</p>
       <div class="seer-sec-head" style="margin-top:22px"><span class="seer-sec-num">03</span><h2 class="seer-h2">节标题</h2></div>
       <p class="seer-sec-sub">节副标题，说明这一节要解决的问题。</p>
-      <p class="seer-note">注脚用琥珀色提亮需要注意的点，例如 <b>OVERS = 0 不等于交付安全</b>。</p>
+      <p class="seer-note">注脚用琥珀色提亮需要注意的点，例如 <b>低亮度屏上灰字会糊成一片</b>。</p>
     </div>
   </section>
 
   <!-- ============================================================ 徽章 -->
   <section class="seer-section" id="badge">
     <div class="seer-sec-head"><span class="seer-sec-num">03</span><h2 class="seer-h2">徽章与单位色标</h2></div>
-    <p class="seer-sec-sub">左侧是判定徽章（四档语义），右侧是单位色标——<b>一个单位一个颜色</b>，全站一致，读到颜色就知道量纲。</p>
+    <p class="seer-sec-sub">左侧是判定徽章（四档语义），右侧是单位色标——<b>一个色槽一个颜色</b>，全站一致，读到颜色就知道是同一量纲。</p>
 
     <div class="seer-panel seer-stack">
       <div class="demo-row">
@@ -118,14 +118,14 @@
         <span class="seer-chip seer-chip--r">需处理</span>
       </div>
       <div class="demo-row">
-        <span class="seer-unit seer-unit--dbfs">dBFS</span>
-        <span class="seer-unit seer-unit--dbtp">dBTP</span>
-        <span class="seer-unit seer-unit--db">dB</span>
-        <span class="seer-unit seer-unit--lufs">LUFS</span>
-        <span class="seer-unit seer-unit--pct">%</span>
-        <span class="seer-unit seer-unit--rho">ρ</span>
-        <span class="seer-unit seer-unit--hz">Hz</span>
-        <span class="seer-unit seer-unit--ms">ms</span>
+        <span class="seer-unit seer-unit--dbfs">UNIT 1</span>
+        <span class="seer-unit seer-unit--dbtp">UNIT 2</span>
+        <span class="seer-unit seer-unit--db">UNIT 3</span>
+        <span class="seer-unit seer-unit--lufs">UNIT 4</span>
+        <span class="seer-unit seer-unit--pct">UNIT 5</span>
+        <span class="seer-unit seer-unit--rho">UNIT 6</span>
+        <span class="seer-unit seer-unit--hz">UNIT 7</span>
+        <span class="seer-unit seer-unit--ms">UNIT 8</span>
       </div>
       <p class="seer-note" style="margin:0">悬停下面任意一格，看<b>虚化描边环</b>：两圈伪元素分别做「化开的轮廓」和「可辨认的芯」，颜色取自元素上的 <b>--uc</b> 三元组。</p>
     </div>
@@ -133,16 +133,16 @@
     <table class="seer-unit-table" aria-label="单位图例">
       <tbody>
         <tr>
-          <td><div class="seer-unit-cell" style="--uc:87,214,255"><span class="seer-unit seer-unit--dbfs">dBFS</span><span class="seer-unit-desc"><span>采样峰值 · 数字满刻度基准</span><span class="en">Sample peak</span></span></div></td>
-          <td><div class="seer-unit-cell" style="--uc:61,255,162"><span class="seer-unit seer-unit--dbtp">dBTP</span><span class="seer-unit-desc"><span>真峰值 · 交付上限</span><span class="en">True peak</span></span></div></td>
-          <td><div class="seer-unit-cell" style="--uc:255,196,94"><span class="seer-unit seer-unit--db">dB</span><span class="seer-unit-desc"><span>通用电平差</span><span class="en">Level difference</span></span></div></td>
-          <td><div class="seer-unit-cell" style="--uc:167,139,250"><span class="seer-unit seer-unit--lufs">LUFS</span><span class="seer-unit-desc"><span>感知响度 · K 加权</span><span class="en">Perceived loudness</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:87,214,255"><span class="seer-unit seer-unit--dbfs">UNIT 1</span><span class="seer-unit-desc"><span>色槽 01 · 主强调色</span><span class="en">Slot 01</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:61,255,162"><span class="seer-unit seer-unit--dbtp">UNIT 2</span><span class="seer-unit-desc"><span>色槽 02 · 单位标签</span><span class="en">Slot 02</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:255,196,94"><span class="seer-unit seer-unit--db">UNIT 3</span><span class="seer-unit-desc"><span>色槽 03 · 单位标签</span><span class="en">Slot 03</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:167,139,250"><span class="seer-unit seer-unit--lufs">UNIT 4</span><span class="seer-unit-desc"><span>色槽 04 · 单位标签</span><span class="en">Slot 04</span></span></div></td>
         </tr>
         <tr>
-          <td><div class="seer-unit-cell" style="--uc:244,114,182"><span class="seer-unit seer-unit--pct">%</span><span class="seer-unit-desc"><span>比例 · DC / 平衡</span><span class="en">Ratio</span></span></div></td>
-          <td><div class="seer-unit-cell" style="--uc:255,143,107"><span class="seer-unit seer-unit--rho">ρ</span><span class="seer-unit-desc"><span>相关系数 · −1 ~ +1</span><span class="en">Correlation</span></span></div></td>
-          <td><div class="seer-unit-cell" style="--uc:138,180,255"><span class="seer-unit seer-unit--hz">Hz</span><span class="seer-unit-desc"><span>采样率</span><span class="en">Sample rate</span></span></div></td>
-          <td><div class="seer-unit-cell" style="--uc:159,184,178"><span class="seer-unit seer-unit--ms">ms</span><span class="seer-unit-desc"><span>时间 · 窗口长度</span><span class="en">Time</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:244,114,182"><span class="seer-unit seer-unit--pct">UNIT 5</span><span class="seer-unit-desc"><span>色槽 05 · 单位标签</span><span class="en">Slot 05</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:255,143,107"><span class="seer-unit seer-unit--rho">UNIT 6</span><span class="seer-unit-desc"><span>色槽 06 · 单位标签</span><span class="en">Slot 06</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:138,180,255"><span class="seer-unit seer-unit--hz">UNIT 7</span><span class="seer-unit-desc"><span>色槽 07 · 单位标签</span><span class="en">Slot 07</span></span></div></td>
+          <td><div class="seer-unit-cell" style="--uc:159,184,178"><span class="seer-unit seer-unit--ms">UNIT 8</span><span class="seer-unit-desc"><span>色槽 08 · 单位标签</span><span class="en">Slot 08</span></span></div></td>
         </tr>
       </tbody>
     </table>
@@ -155,12 +155,12 @@
 
     <div class="seer-table-wrap">
       <table class="seer-table" id="demoTable">
-        <thead><tr><th>读数</th><th>通过</th><th>留意</th><th>处理</th></tr></thead>
+        <thead><tr><th>项目</th><th>通过</th><th>留意</th><th>处理</th></tr></thead>
         <tbody>
-          <tr data-key="sp"><td><b>SAMPLE PEAK</b></td><td>&lt; 0 dBFS</td><td>−0.1 ~ 0</td><td>&gt; 0（削波）</td></tr>
-          <tr data-key="tp"><td><b>TRUE PEAK</b></td><td>≤ 目标上限</td><td>距上限 &lt; 0.5 dB</td><td>&gt; −1.0 dBTP</td></tr>
-          <tr data-key="dc"><td><b>DC OFFSET</b></td><td>&lt; 0.1%</td><td>0.1% – 1%</td><td>&gt; 1%</td></tr>
-          <tr data-key="mc"><td><b>MIN CORRELATION</b></td><td>≥ 0</td><td>−0.2 ~ 0</td><td>&lt; −0.2</td></tr>
+          <tr data-key="a"><td><b>指标 A</b></td><td>&lt; 0</td><td>−0.1 ~ 0</td><td>&gt; 0（越界）</td></tr>
+          <tr data-key="b"><td><b>指标 B</b></td><td>≤ 目标值</td><td>距目标 &lt; 0.5</td><td>&gt; −1.0</td></tr>
+          <tr data-key="c"><td><b>指标 C</b></td><td>&lt; 0.1%</td><td>0.1% – 1%</td><td>&gt; 1%</td></tr>
+          <tr data-key="d"><td><b>指标 D</b></td><td>≥ 0</td><td>−0.2 ~ 0</td><td>&lt; −0.2</td></tr>
         </tbody>
       </table>
     </div>
@@ -181,7 +181,7 @@
         <div class="seer-ctrl">
           <div class="seer-ctrl-label">分段按钮组 · .seer-seg</div>
           <div class="seer-seg" id="demoSeg" data-seer="seg">
-            <button data-value="a" class="is-on">健康</button>
+            <button data-value="a" class="is-on">正常</button>
             <button data-value="b">留意</button>
             <button data-value="c">需处理</button>
           </div>
@@ -195,10 +195,10 @@
 
       <div class="seer-readout" id="demoReadout">
         <div class="row"><span>滑杆值</span><b id="drVal">+66</b></div>
-        <div class="row"><span>相位角 θ = arccos ρ</span><b id="drTheta">48.7°</b></div>
-        <div class="row good"><span>单声道和 ≈ 10·log₁₀((1+ρ)/2)</span><b id="drSum">−0.8 dB</b></div>
-        <div class="row warn"><span>琥珀 = 留意</span><b>1.5 – 3 dB</b></div>
-        <div class="row bad"><span>红 = 需处理</span><b>&lt; −0.2</b></div>
+        <div class="row"><span>相位角 θ = arccos k</span><b id="drTheta">48.7°</b></div>
+        <div class="row good"><span>加权和 ≈ 10·log₁₀((1+k)/2)</span><b id="drSum">−0.8</b></div>
+        <div class="row warn"><span>琥珀 = 提示</span><b>1.5 – 3</b></div>
+        <div class="row bad"><span>红 = 异常</span><b>&lt; −0.2</b></div>
         <div class="row cy"><span>青 = 公式 / 参考</span><b>10·log₁₀(x)</b></div>
       </div>
     </div>
@@ -215,7 +215,7 @@
       </div>
       <div class="seer-detail" id="demoDetail">
         <h4>← 点击左侧任意读数</h4>
-        <p class="hint">每行包含：测什么 · 判读标准。</p>
+        <p class="hint">每行包含：指标名 · 判读标准。</p>
       </div>
     </div>
   </section>
@@ -227,44 +227,44 @@
 
     <div class="seer-verdict-grid">
       <div class="seer-verdict">
-        <h4>① 峰值链路 <span class="seer-chip seer-chip--g">通过</span></h4>
-        <div class="formula">OVERS 0/0 · TRUE −2.13 dBTP</div>
-        <p>距流媒体上限还有 <b>1.1 dB 余量</b>，无数字削波。</p>
+        <h4>① 主链路 <span class="seer-chip seer-chip--g">通过</span></h4>
+        <div class="formula">COUNT 0/0 · MAX −2.13</div>
+        <p>距阈值还有 <b>1.1 的余量</b>，未见越界。</p>
       </div>
       <div class="seer-verdict">
-        <h4>② 单声道链路 <span class="seer-chip seer-chip--a">待查</span></h4>
-        <div class="formula">MONO SUM −0.8 dB ⇒ ρ ≈ +0.66</div>
-        <p>折叠几乎不掉电平，<b>负相关是局部瞬间</b>。</p>
+        <h4>② 辅助链路 <span class="seer-chip seer-chip--a">待查</span></h4>
+        <div class="formula">SUM −0.8 ⇒ k ≈ +0.66</div>
+        <p>整体几乎无损耗，<b>负值只是局部瞬间</b>。</p>
       </div>
     </div>
 
     <div class="seer-flip-grid seer-mt">
       <div class="seer-flip" data-seer="flip">
         <div class="seer-flip-inner">
-          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 01</div><p>DC 偏移大 = 低频太多</p></div>
-          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>DC 是 0 Hz 分量，20 Hz 正弦不是 DC。清理用 5–20 Hz 高通。</p></div>
+          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 01</div><p>光晕越亮越醒目</p></div>
+          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>光晕只做注意力提示，不透明度超过 0.55 就会压住文字。</p></div>
         </div>
       </div>
       <div class="seer-flip" data-seer="flip">
         <div class="seer-flip-inner">
-          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 02</div><p>OVERS = 0 就是交付安全</p></div>
-          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>Overs 只数采样点。层间峰值看 TRUE PEAK，流媒体通常要求 ≤ −1.0 dBTP。</p></div>
+          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 02</div><p>深色底上所有文字都该提亮</p></div>
+          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>只有主结论提亮，说明文字压在灰绿上，层级才立得住。</p></div>
         </div>
       </div>
       <div class="seer-flip" data-seer="flip">
         <div class="seer-flip-inner">
-          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 03</div><p>相关性越接近 +1 越好</p></div>
-          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>+1 意味着几乎单声道，宽度全丢。目标是最低值不为负、平均在 +0.3 ~ +0.8。</p></div>
+          <div class="seer-flip-face seer-flip-front"><div class="tag">误区 03</div><p>动效越多越显高级</p></div>
+          <div class="seer-flip-face seer-flip-back"><div class="tag">更正</div><p>位移 ≤ 3px、时长 ≤ 550ms；再往上就从提示变成干扰。</p></div>
         </div>
       </div>
     </div>
 
     <div class="seer-panel seer-panel--tight seer-mt">
       <ul class="seer-checklist" data-seer="check">
-        <li><span class="box">✓</span><span class="txt"><b>Integrated 已重置</b>，只统计当前曲目</span></li>
-        <li><span class="box">✓</span><span class="txt"><b>True Peak ≤ 目标上限</b>（流媒体 −1.0 dBTP）</span></li>
-        <li><span class="box">✓</span><span class="txt"><b>Overs = 0</b>（左右都是）</span></li>
-        <li><span class="box">✓</span><span class="txt"><b>Min Correlation ≥ 0</b>，或负值已定位且仅在高频段</span></li>
+        <li><span class="box">✓</span><span class="txt"><b>状态已重置</b>，只统计当前会话</span></li>
+        <li><span class="box">✓</span><span class="txt"><b>上限值 ≤ 目标值</b>（默认 −1.0）</span></li>
+        <li><span class="box">✓</span><span class="txt"><b>越界计数 = 0</b>（两路都是）</span></li>
+        <li><span class="box">✓</span><span class="txt"><b>最低值 ≥ 0</b>，或负值已定位到具体区段</span></li>
       </ul>
     </div>
   </section>
@@ -281,14 +281,14 @@
           <div class="seer-pop" id="wavePop" role="tooltip"></div>
         </div>
         <div class="seer-legend">
-          <span class="lg"><i></i>重建波形</span>
-          <span class="la"><i></i>采样点</span>
-          <span class="lr"><i></i>峰值参考线</span>
+          <span class="lg"><i></i>拟合曲线</span>
+          <span class="la"><i></i>数据点</span>
+          <span class="lr"><i></i>阈值参考线</span>
         </div>
       </div>
       <div class="seer-readout">
-        <div class="row"><span>峰值</span><b id="wvPeak">—</b></div>
-        <div class="row cy"><span>窗口</span><b>400 ms</b></div>
+        <div class="row"><span>最大值</span><b id="wvPeak">—</b></div>
+        <div class="row cy"><span>窗口</span><b>400 帧</b></div>
         <div class="row good"><span>状态</span><b id="wvState">运行中</b></div>
         <p class="seer-note">减少动态效果时波形静止不动，但仍会随窗口 resize 重绘。</p>
       </div>
@@ -347,24 +347,24 @@
     </div>
   </section>
 
-  <!-- ============================================================ 读法 -->
+  <!-- ============================================================ 轨迹图形 -->
   <section class="seer-section" id="lissa">
-    <div class="seer-sec-head"><span class="seer-sec-num">10</span><h2 class="seer-h2">Lissajous 读法指南</h2></div>
-    <p class="seer-sec-sub">五个相关系数对应五种图形。<b>.seer-lg-item</b> 内含 86×86 画布，轨迹由 <b>SeerUI.lissajousPoints(rho, cx, cy, R)</b> 生成，鼠标悬停会亮起青色描边。</p>
+    <div class="seer-sec-head"><span class="seer-sec-num">10</span><h2 class="seer-h2">轨迹图形</h2></div>
+    <p class="seer-sec-sub">同一个参数取五档，图形从一条直线、经过椭圆、摊成正圆，再翻到对侧。<b>.seer-lg-item</b> 内含 86×86 画布，轨迹由 <b>SeerUI.lissajousPoints(k, cx, cy, R)</b> 生成，鼠标悬停会亮起青色描边。</p>
 
     <div class="seer-panel">
       <div class="seer-lissa-guide" id="lissaGuide">
-        <div class="seer-lg-item" data-rho="1"><canvas class="seer-canvas"></canvas><b>ρ = +1.0</b><span>一条 45° 细线<br>完全同相</span></div>
-        <div class="seer-lg-item" data-rho="0.5"><canvas class="seer-canvas"></canvas><b>ρ = +0.5</b><span>细长椭圆<br>偏单声道</span></div>
-        <div class="seer-lg-item" data-rho="0"><canvas class="seer-canvas"></canvas><b>ρ = 0</b><span>正圆<br>左右无关</span></div>
-        <div class="seer-lg-item" data-rho="-0.5"><canvas class="seer-canvas"></canvas><b>ρ = −0.5</b><span>椭圆翻到 135°<br>开始抵消</span></div>
-        <div class="seer-lg-item" data-rho="-1"><canvas class="seer-canvas"></canvas><b>ρ = −1.0</b><span>135° 细线<br>完全反相</span></div>
+        <div class="seer-lg-item" data-rho="1"><canvas class="seer-canvas"></canvas><b>k = +1.0</b><span>一条 45° 细线<br>两路完全同步</span></div>
+        <div class="seer-lg-item" data-rho="0.5"><canvas class="seer-canvas"></canvas><b>k = +0.5</b><span>细长椭圆<br>向 45° 收拢</span></div>
+        <div class="seer-lg-item" data-rho="0"><canvas class="seer-canvas"></canvas><b>k = 0</b><span>正圆<br>两路完全错开</span></div>
+        <div class="seer-lg-item" data-rho="-0.5"><canvas class="seer-canvas"></canvas><b>k = −0.5</b><span>椭圆翻到 135°<br>向对侧倾斜</span></div>
+        <div class="seer-lg-item" data-rho="-1"><canvas class="seer-canvas"></canvas><b>k = −1.0</b><span>135° 细线<br>两路完全相反</span></div>
       </div>
       <ul class="seer-lissa-rules">
-        <li><b>看细不看胖</b>：图形越细、越贴近 45° 直线，相关越接近 +1，折叠损耗越小。</li>
-        <li><b>鼓成圆</b>代表相关接近 0，左右声道几乎没有关系，声场最宽。</li>
-        <li><b>翻到 135°</b>就是负相关，单声道折叠会掉电平，严重时整段抵消。</li>
-        <li><b>瞬时值会变</b>：图形是每帧重算的，最细处才是这一刻的真实相关。</li>
+        <li><b>k 是两路信号的相位关系参数</b>，范围 −1 ~ +1，只改变形状，不影响光晕与配色。</li>
+        <li><b>|k| = 1</b> 时退化成一条直线，斜率由正负号决定。</li>
+        <li><b>k = 0</b> 时摊成正圆，两路完全错开，声场最宽。</li>
+        <li><b>精细度</b>由 steps 参数控制，默认 240 个采样点；调低就能看出折线。</li>
       </ul>
     </div>
   </section>
@@ -375,7 +375,7 @@
     <p class="seer-sec-sub"><b>.seer-flow-svg</b> 会给绿色描边的矩形与文字自动加投影；<b>.seer-fig-cell</b> 把 176×96 的画布塞进表格单元格，行高不会跳。</p>
 
     <div class="seer-panel">
-      <svg class="seer-flow-svg" viewBox="0 0 760 120" role="img" aria-label="测量链路：采集 → 计算 → 判读 → 交付">
+      <svg class="seer-flow-svg" viewBox="0 0 760 120" role="img" aria-label="数据链路：输入 → 计算 → 判读 → 输出">
         <defs>
           <marker id="seerArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
             <path d="M0 0 L10 5 L0 10 Z" fill="rgba(124,148,142,.8)"/>
@@ -393,26 +393,26 @@
           <rect x="584" y="30" width="168" height="60" rx="10"/>
         </g>
         <g font-size="12" text-anchor="middle" fill="#d9e8e4">
-          <text x="83" y="56">采集</text>
+          <text x="83" y="56">输入</text>
           <text x="275" y="56">计算</text>
-          <text x="467" y="56">判读</text>
-          <text x="668" y="56">交付</text>
+          <text x="467" y="56">判定</text>
+          <text x="668" y="56">输出</text>
         </g>
         <g font-size="10.5" text-anchor="middle" fill="#5f7f77">
-          <text x="83" y="76">dBFS · dBTP</text>
-          <text x="275" y="76">LUFS · ρ · %</text>
-          <text x="467" y="76">四档判定</text>
-          <text x="668" y="76">各平台上限</text>
+          <text x="83" y="76">原始值</text>
+          <text x="275" y="76">中间量</text>
+          <text x="467" y="76">四档阈值</text>
+          <text x="668" y="76">输出结果</text>
         </g>
       </svg>
     </div>
 
     <div class="seer-table-wrap seer-mt">
       <table class="seer-table">
-        <thead><tr><th>相关性图形</th><th>读数</th><th>判读</th></tr></thead>
+        <thead><tr><th>轨迹图形</th><th>读数</th><th>判读</th></tr></thead>
         <tbody>
-          <tr><td class="seer-fig-cell"><canvas class="seer-canvas"></canvas></td><td class="seer-mono">ρ = +0.66</td><td><span class="seer-chip seer-chip--g">通过</span></td></tr>
-          <tr><td class="seer-fig-cell"><canvas class="seer-canvas"></canvas></td><td class="seer-mono">ρ = −0.80</td><td><span class="seer-chip seer-chip--r">需处理</span></td></tr>
+          <tr><td class="seer-fig-cell"><canvas class="seer-canvas"></canvas></td><td class="seer-mono">k = +0.66</td><td><span class="seer-chip seer-chip--g">通过</span></td></tr>
+          <tr><td class="seer-fig-cell"><canvas class="seer-canvas"></canvas></td><td class="seer-mono">k = −0.80</td><td><span class="seer-chip seer-chip--r">需处理</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -437,7 +437,7 @@
       <div class="seer-ctrl-label">工具类</div>
       <p class="seer-row-flex seer-mb">
         <span class="seer-chip seer-chip--c">.seer-row-flex</span>
-        <span class="seer-mono">.seer-mono · −2.13 dBTP</span>
+        <span class="seer-mono">.seer-mono · −2.13</span>
         <span class="seer-muted">.seer-muted · 次要说明文字</span>
       </p>
       <p class="seer-note seer-mt-lg" style="margin-bottom:0">上面这行本身带 <b>.seer-row-flex</b>（横向排列、可换行、间距取 --seer-gap-xs），下面这句带 <b>.seer-mt-lg</b>。</p>
@@ -480,13 +480,13 @@
       <div class="seer-panel">
         <div class="seer-ctrl-label">setSeg() · setTableRow() · redrawAll()</div>
         <div class="seer-seg" id="apiSeg" data-seer="seg">
-          <button data-value="0.25">ρ=0.25</button>
-          <button data-value="0.5" class="is-on">ρ=0.50</button>
-          <button data-value="0.75">ρ=0.75</button>
+          <button data-value="0.25">k=0.25</button>
+          <button data-value="0.5" class="is-on">k=0.50</button>
+          <button data-value="0.75">k=0.75</button>
         </div>
         <p class="seer-row-flex seer-mt">
           <button class="seer-replay" type="button" id="btnSeg">setSeg → 0.75</button>
-          <button class="seer-replay" type="button" id="btnRow">setTableRow('tp')</button>
+          <button class="seer-replay" type="button" id="btnRow">setTableRow('b')</button>
           <button class="seer-replay" type="button" id="btnRedraw">redrawAll()</button>
         </p>
         <p class="seer-note" id="apiLog">操作结果记在这里。</p>
@@ -528,7 +528,7 @@
     var sum = 10 * Math.log10((1 + r) / 2);
     drVal.textContent = SeerUI.fmtSigned(r, 2);
     drTheta.textContent = theta.toFixed(1) + '°';
-    drSum.textContent = SeerUI.fmtSigned(sum, 1) + ' dB';
+    drSum.textContent = SeerUI.fmtSigned(sum, 1);
 
     var row = drSum.parentElement;
     row.classList.remove('bad', 'good', 'warn');
@@ -547,22 +547,22 @@
     document.getElementById('demoMock'),
     document.getElementById('demoDetail'),
     [
-      { key: 'SAMPLE PEAK', value: '−2.43 dBFS', tone: '',
-        title: '采样峰值',
-        meaning: '自重置以来最高的采样点，单位 dBFS。',
-        judge: '&gt; 0 dBFS 即数字削波。本例距满刻度还有 2.43 dB，峰值链路干净。' },
-      { key: 'TRUE PEAK', value: '−2.13 dBTP', tone: '',
-        title: '真峰值',
-        meaning: '4× 过采样估计的连续重建波形峰值。',
-        judge: '流媒体上限通常 −1.0 dBTP，本例还有 1.1 dB 余量。' },
-      { key: 'MIN CORRELATION', value: '−0.80', tone: 'is-red',
-        title: '最低相关值',
-        meaning: '自重置以来最差的瞬时相关值，相位夹角 ≈ 143°。',
-        judge: '本屏唯一红旗；但 MONO SUM 仅 −0.8 dB ⇒ 负相关是短暂局部事件。' },
-      { key: 'SINCE RESET', value: '00:15:31', tone: 'is-amber',
-        title: '距上次重置',
-        meaning: '所有极值只覆盖这 15 分 31 秒。',
-        judge: '导出前：重置 → 完整播放 → 复核。' }
+      { key: '指标 A', value: '−2.43', tone: '',
+        title: '指标 A',
+        meaning: '会话内记录到的最高值。',
+        judge: '越过 0 即算越界。本例距边界还有 2.43，链路干净。' },
+      { key: '指标 B', value: '−2.13', tone: '',
+        title: '指标 B',
+        meaning: '按 4 倍重采样估计出的峰值。',
+        judge: '上限通常取 −1.0，本例还有 1.1 余量。' },
+      { key: '指标 D', value: '−0.80', tone: 'is-red',
+        title: '指标 D',
+        meaning: '会话内记录到的最低值，夹角 ≈ 143°。',
+        judge: '本屏唯一红旗；但整体和仅 −0.8，负值只是短暂局部。' },
+      { key: '指标 C', value: '00:15:31', tone: 'is-amber',
+        title: '指标 C',
+        meaning: '所有极值只覆盖这一段时长。',
+        judge: '交付前：重置 → 完整跑一遍 → 复核。' }
     ],
     { defaultIndex: 2 }
   );
@@ -626,12 +626,12 @@
     samples.forEach(function (s, n) { SeerUI.dot(ctx, X(n), Y(s), 3.4, '#ffc45e', 7); });
 
     geom = { X: X, Y: Y, span: span, maxAbs: maxAbs, maxU: maxU, pts: pts, phase: phase };
-    wvPeak.textContent = SeerUI.fmtDb(20 * Math.log10(maxAbs)) + ' dB';
+    wvPeak.textContent = SeerUI.fmtDb(20 * Math.log10(maxAbs));
   }
 
   SeerUI.onRedraw(drawWave);
 
-  /* 悬浮提示：鼠标靠近波形 → 显示该处瞬时电平 */
+  /* 悬浮提示：鼠标靠近波形 → 显示该处瞬时数值 */
   SeerUI.hoverBand(cv, pop, function (x, y) {
     if (!geom) return null;
     var best = null, bestD = 1e9;
@@ -643,7 +643,7 @@
     if (!best) return null;
     return {
       y: geom.Y(best.v),
-      text: 't = ' + best.u.toFixed(2) + ' · ' + SeerUI.fmtDb(20 * Math.log10(Math.abs(best.v) || 1e-6)) + ' dB'
+      text: 't = ' + best.u.toFixed(2) + ' · ' + SeerUI.fmtDb(20 * Math.log10(Math.abs(best.v) || 1e-6))
     };
   }, { tolerance: 18 });
 
@@ -664,7 +664,7 @@
 (function () {
   'use strict';
 
-  /* ---------- 小画布：Lissajous ---------- */
+  /* ---------- 小画布：轨迹图形 ---------- */
   function drawLissa(cv, rho, glow) {
     if (!cv) return;
     var g = SeerUI.fit(cv), ctx = g.ctx, W = g.w, H = g.h;
@@ -729,8 +729,8 @@
 
   var btnRow = document.getElementById('btnRow');
   if (btnRow) btnRow.addEventListener('click', function () {
-    SeerUI.setTableRow(document.getElementById('demoTable'), 'tp');
-    say('setTableRow(#demoTable, "tp") 已选中 TRUE PEAK 那一行');
+    SeerUI.setTableRow(document.getElementById('demoTable'), 'b');
+    say('setTableRow(#demoTable, "b") 已选中指标 B 那一行');
   });
 
   var btnRedraw = document.getElementById('btnRedraw');

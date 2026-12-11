@@ -49,7 +49,7 @@ seer-ui/
         <span class="seer-sec-num">01</span>
         <h2 class="seer-h2">标题</h2>
       </div>
-      <p class="seer-sec-sub">副标题，正文里的 dBTP / LUFS / % 会被自动着色。</p>
+      <p class="seer-sec-sub">副标题，正文里的 ms / % 等量纲会被自动着色。</p>
     </section>
   </main>
 
@@ -134,7 +134,7 @@ background: rgba(var(--seer-green-rgb), .07);   /* → rgba(61,255,162,.07) */
 | `.seer-flow-svg` | SVG 流程图（自动给绿描边加 drop-shadow） |
 | `.seer-unit--dbfs/dbtp/db/lufs/pct/rho/hz/ms` | 单位色标徽章 |
 | `.seer-unit-table` `.seer-unit-cell` `.seer-unit-desc` | 单位图例网格（表格语义 + grid 布局） |
-| `.seer-lissa-guide` `.seer-lg-item` `.seer-lissa-rules` | Lissajous 读法指南 |
+| `.seer-lissa-guide` `.seer-lg-item` `.seer-lissa-rules` | 轨迹图形（五档参数） |
 | `.seer-fig-cell` | 表格内的图像单元格 |
 | `.seer-pop-wrap` `.seer-pop` | 悬浮提示框（30% 透明 + 毛玻璃） |
 | `.seer-footer` | 页脚 |
@@ -197,7 +197,7 @@ SeerUI.noGlow(ctx);
 SeerUI.hLine(ctx, x0, x1, y, color, dash, width);
 SeerUI.polyline(ctx, [{x,y}, …], color, width, dash);
 SeerUI.dot(ctx, x, y, r, color, blur);
-SeerUI.lissajousPoints(rho, cx, cy, R, steps);
+SeerUI.lissajousPoints(rho, cx, cy, R, steps);   // rho 取 −1 ~ +1，越接近 ±1 越像直线
 SeerUI.onRedraw(drawFn);                       // 注册重绘，resize 时自动调用（120ms 节流）
 SeerUI.redrawAll();
 ```
@@ -215,10 +215,10 @@ SeerUI.token('--seer-green', '#3dffa2');   // 把 CSS 令牌读进 JS
 
 ```js
 SeerUI.highlight(document.body);
-// 自定义：只认 dBTP/LUFS，换 class 前缀
+// 自定义：只认自己关心的量纲，换 class 前缀
 SeerUI.highlight(el, {
-  regex: /\b(dBTP|LUFS)\b/g,
-  classFor: m => m === 'LUFS' ? 'lufs' : 'dbtp',
+  regex: /\b(ms|%)\b/g,
+  classFor: m => (m === 'ms' ? 'ms' : 'pct'),
   baseClass: 'seer-unit'
 });
 ```
@@ -245,9 +245,9 @@ SeerUI.reveal(scope);                      // 入场动画
 
 ```js
 SeerUI.initMock(mockEl, detailEl, [
-  { key: 'TRUE PEAK', value: '−2.13 dBTP', tone: '',
-    title: '真峰值', meaning: '4× 过采样估计的连续重建波形峰值。',
-    judge: '流媒体上限通常 −1.0 dBTP。' }
+  { key: '指标 B', value: '−2.13', tone: '',
+    title: '指标 B', meaning: '按 4 倍重采样估计出的峰值。',
+    judge: '上限通常取 −1.0。' }
 ], { defaultIndex: 1 });
 ```
 
