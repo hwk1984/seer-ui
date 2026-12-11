@@ -1,0 +1,200 @@
+/* ============================================================================
+   SEER UI KIT · 03 动效层 (Motion)
+   ----------------------------------------------------------------------------
+   来源：seer-status-knowledge.html 的「Glow 风格层」与 .ul-item 虚化描边。
+
+   设计原则（沿用源页）：
+     1. 光晕一律低透明度，只做「注意力提示」，不参与信息表达。
+     2. 位移幅度 ≤ 3px，时长 150–550ms，缓动统一 --seer-ease。
+     3. 所有动效在 prefers-reduced-motion 下退化为无动画（保留最终状态）。
+
+   依赖：seer-tokens.css + seer-ui.css
+   ========================================================================== */
+
+/* ==========================================================================
+   A. 关键帧（源页提取）
+   ========================================================================== */
+
+/* 呼吸指示灯：.seer-eyebrow i */
+@keyframes seer-pulse {
+  0%, 100% { box-shadow: 0 0 6px var(--seer-green); }
+  50%      { box-shadow: 0 0 16px var(--seer-green), 0 0 32px rgba(var(--seer-green-rgb), .55); }
+}
+
+/* ==========================================================================
+   B. 关键帧（新增，供入场使用）
+   ========================================================================== */
+
+/* 上浮淡入：配合 SeerUI.reveal() 的 [data-seer-reveal] */
+@keyframes seer-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 纯淡入：给图像 / 画布类元素 */
+@keyframes seer-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 扫描线：给「正在测量」状态的容器（可选） */
+@keyframes seer-sweep {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+/* ==========================================================================
+   C. 文字与容器光晕（源页逐条对应）
+   ========================================================================== */
+
+.seer-brand b       { text-shadow: 0 0 12px rgba(var(--seer-green-rgb), .55); }
+.seer-eyebrow       { box-shadow: 0 0 18px rgba(var(--seer-green-rgb), .14), inset 0 0 12px rgba(var(--seer-green-rgb), .05); }
+.seer-eyebrow i     { animation: seer-pulse var(--seer-pulse-dur) ease-in-out infinite; }
+.seer-h1 em         { text-shadow: 0 0 18px rgba(var(--seer-green-rgb), .5), 0 0 48px rgba(var(--seer-green-rgb), .25); }
+.seer-h2            { text-shadow: 0 0 26px rgba(var(--seer-green-rgb), .14); }
+.seer-sec-num       { box-shadow: 0 0 10px rgba(var(--seer-green-rgb), .16); }
+
+.seer-nav a.is-active,
+.seer-nav a.active {
+  text-shadow: 0 0 10px rgba(var(--seer-green-rgb), .45);
+  box-shadow: 0 0 14px rgba(var(--seer-green-rgb), .18), inset 0 0 8px rgba(var(--seer-green-rgb), .06);
+}
+
+.seer-chip--g { box-shadow: 0 0 10px rgba(var(--seer-green-rgb), .13); }
+.seer-chip--c { box-shadow: 0 0 10px rgba(var(--seer-cyan-rgb), .13); }
+.seer-chip--a { box-shadow: 0 0 10px rgba(var(--seer-amber-rgb), .13); }
+.seer-chip--r { box-shadow: 0 0 10px rgba(var(--seer-red-rgb), .15); }
+
+.seer-seg button.is-on,
+.seer-seg button.on {
+  text-shadow: 0 0 8px rgba(var(--seer-green-rgb), .42);
+  box-shadow: 0 0 14px rgba(var(--seer-green-rgb), .18), inset 0 0 10px rgba(var(--seer-green-rgb), .07);
+}
+
+/* ==========================================================================
+   D. 悬停抬升 + 虚化描边环（源页 .ul-item 的效果，抽成通用类）
+   --------------------------------------------------------------------------
+   用两圈伪元素画「被 blur 化开的描边」，比单层 box-shadow 更像霓虹灯管：
+     ::before  粗线 + 大模糊 → 化开的轮廓
+     ::after   细线 + 小模糊 → 可辨认的芯
+   颜色由元素上的 --uc（"r,g,b" 三元组）决定。
+   ========================================================================== */
+
+.seer-unit-cell::before,
+.seer-unit-cell::after,
+.seer-lift-ring::before,
+.seer-lift-ring::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.seer-unit-cell::before,
+.seer-lift-ring::before {
+  border: 2.5px solid rgba(var(--uc, var(--seer-green-rgb)), 1);
+  filter: blur(5px) drop-shadow(0 0 12px rgba(var(--uc, var(--seer-green-rgb)), 1));
+}
+.seer-unit-cell::after,
+.seer-lift-ring::after {
+  inset: 0;
+  border: 1px solid rgba(var(--uc, var(--seer-green-rgb)), .85);
+  filter: blur(2px) drop-shadow(0 0 6px rgba(var(--uc, var(--seer-green-rgb)), .9));
+}
+
+.seer-unit-cell:hover::before,
+.seer-unit-cell:hover::after,
+.seer-lift-ring:hover::before,
+.seer-lift-ring:hover::after { opacity: 1; }
+
+.seer-unit-cell:hover,
+.seer-lift-ring:hover {
+  transform: translateY(var(--seer-lift));
+  border-color: rgba(var(--uc, var(--seer-green-rgb)), .28); /* 实边框退到极淡，交给虚化环 */
+  box-shadow:
+    0 0 30px 3px rgba(var(--uc, var(--seer-green-rgb)), .55),    /* 近距亮光 */
+    0 0 70px 18px rgba(var(--uc, var(--seer-green-rgb)), .30),   /* 中距晕开 */
+    0 0 120px 36px rgba(var(--uc, var(--seer-green-rgb)), .14),  /* 远距弥散 */
+    0 12px 30px rgba(0, 0, 0, .55);                              /* 投影 */
+}
+
+.seer-unit-cell:hover .seer-unit,
+.seer-unit-cell:hover .u { transform: scale(1.08); }
+
+/* .seer-lift-ring 需要自身可定位 */
+.seer-lift-ring { position: relative; }
+
+/* ==========================================================================
+   E. 状态面板选中行 / 表格行光晕
+   ========================================================================== */
+
+.seer-mrow.is-on {
+  box-shadow: inset 0 0 18px rgba(var(--seer-green-rgb), .07), 0 0 14px rgba(var(--seer-green-rgb), .10);
+}
+.seer-table tbody tr:hover { box-shadow: inset 0 0 18px rgba(var(--seer-green-rgb), .04); }
+
+/* ==========================================================================
+   F. 入场动画（新增）
+   --------------------------------------------------------------------------
+   用法：给元素加 data-seer-reveal，SeerUI.reveal() 在进入视口时加 .is-in。
+   未启用 JS 时不会隐藏内容（只有 .is-pending 才隐藏）。
+   ========================================================================== */
+
+[data-seer-reveal].is-pending { opacity: 0; }
+[data-seer-reveal].is-in {
+  animation: seer-rise .5s var(--seer-ease) both;
+}
+[data-seer-reveal][data-seer-reveal="fade"].is-in {
+  animation-name: seer-fade;
+}
+
+/* 依次入场的错峰延迟 */
+[data-seer-delay="1"].is-in { animation-delay: .06s; }
+[data-seer-delay="2"].is-in { animation-delay: .12s; }
+[data-seer-delay="3"].is-in { animation-delay: .18s; }
+[data-seer-delay="4"].is-in { animation-delay: .24s; }
+[data-seer-delay="5"].is-in { animation-delay: .30s; }
+[data-seer-delay="6"].is-in { animation-delay: .36s; }
+
+/* 可选：容器内的扇光条（用于「正在测量」状态） */
+.seer-sweeping { position: relative; overflow: hidden; }
+.seer-sweeping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, rgba(var(--seer-green-rgb), .12), transparent);
+  animation: seer-sweep 1.8s linear infinite;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   G. 降级：尊重系统「减少动态效果」
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .seer-eyebrow i { animation: none; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* 保留悬停结果，只去掉位移与模糊环的渐变过程 */
+  .seer-unit-cell:hover,
+  .seer-lift-ring:hover { transform: none; }
+  .seer-unit-cell:hover::before,
+  .seer-unit-cell:hover::after,
+  .seer-lift-ring:hover::before,
+  .seer-lift-ring:hover::after { opacity: .55; filter: none; }
+  .seer-flip.is-flipped .seer-flip-inner { transform: rotateY(180deg); }
+
+  .seer-sweeping::after { animation: none; opacity: .4; }
+}
