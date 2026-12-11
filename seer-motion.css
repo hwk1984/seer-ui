@@ -158,7 +158,7 @@
 [data-seer-delay="5"].is-in { animation-delay: .30s; }
 [data-seer-delay="6"].is-in { animation-delay: .36s; }
 
-/* 可选：容器内的扇光条（用于「正在测量」状态） */
+/* 可选：容器内的扫光条（用于「正在测量」状态） */
 .seer-sweeping { position: relative; overflow: hidden; }
 .seer-sweeping::after {
   content: '';
